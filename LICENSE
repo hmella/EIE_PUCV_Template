@@ -22,15 +22,28 @@ SOFTWARE.
 
 ---
 
-Nota sobre los escudos institucionales
---------------------------------------
+Material no cubierto por esta licencia
+-------------------------------------
 
 La licencia MIT de arriba cubre el código y la documentación de esta plantilla:
 `pucvthesis.cls`, `main.tex`, los capítulos de ejemplo, `tools/build_docx.py` y
 los archivos `.md`.
 
-**No cubre los archivos de `logos_pucv/`.** Los escudos de la Pontificia
-Universidad Católica de Valparaíso son marca de la universidad y su uso se rige
-por las normas gráficas institucionales, no por esta licencia. Se incluyen aquí
-para que la plantilla componga la portada oficial; reutilizarlos fuera de ese
-propósito requiere autorización de la universidad.
+Quedan fuera dos conjuntos de archivos, cada uno con su propia licencia.
+
+**Escudos institucionales: `logos_pucv/` y `figures/`.** Los escudos de la
+Pontificia Universidad Católica de Valparaíso son marca de la universidad y su
+uso se rige por las normas gráficas institucionales. Se incluyen aquí para que
+la plantilla componga la portada oficial; reutilizarlos fuera de ese propósito
+requiere autorización de la universidad.
+
+**Tipografía Latin Modern: `docx/fonts/`.** Los cuatro archivos `.otf` son obra
+de B. Jackowski y J. M. Nowacki, con copyright 2003 y 2009 en representación de
+los grupos de usuarios de TeX, y se distribuyen bajo la GUST Font License:
+
+    http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+
+Se acompañan sin modificar, para que quien escriba en Word pueda instalarlas y
+ver el documento con la misma tipografía que usa la versión LaTeX. La GUST Font
+License permite redistribuirlas, y exige cambiar el nombre de la fuente si se
+modifican. Aquí no se ha modificado ninguna.
