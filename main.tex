@@ -1,0 +1,384 @@
+%%============================================================
+%%  PLANTILLA DE TESIS — PUCV
+%%  Escuela de Ingeniería Eléctrica
+%%
+%%  Este es el archivo principal: el único que compilas.
+%%  Los capítulos viven en chapters/ y se incorporan con \input
+%%  al final de este archivo.
+%%
+%%  ¿Primera vez? Lee README.md, o compila tutorial.tex, que es
+%%  una guía paso a paso de todo lo que ofrece la plantilla.
+%%
+%%  CÓMO COMPILAR
+%%  -------------
+%%  Lo más simple:
+%%
+%%      latexmk -pdf main
+%%
+%%  Si tu editor no tiene latexmk, la secuencia manual es:
+%%
+%%      pdflatex main      <- genera el .aux con las citas
+%%      bibtex   main      <- arma la bibliografía
+%%      pdflatex main      <- inserta las referencias
+%%      pdflatex main      <- deja índices y \ref correctos
+%%
+%%  Sí, pdflatex va tres veces. No es un error: LaTeX necesita
+%%  varias pasadas para que el índice y las referencias cruzadas
+%%  apunten a las páginas correctas. Si ves "??" en vez de un
+%%  número de figura, te faltó una pasada.
+%%
+%%  Para limpiar los archivos auxiliares:  latexmk -C
+%%============================================================
+
+
+%%============================================================
+%%  1. CONFIGURACIÓN DEL DOCUMENTO
+%%============================================================
+%%
+%%  Aquí eliges qué tipo de tesis estás escribiendo. Estas
+%%  opciones deciden la redacción de la portada, los roles de
+%%  supervisión y el idioma. Son tres:
+%%
+%%  degree = bachelor | master | phd        (por defecto: bachelor)
+%%      bachelor -> Memoria de pregrado
+%%      master   -> Tesis de Magíster
+%%      phd      -> Tesis de Doctorado
+%%
+%%  lang = spanish | english                (por defecto: según el grado)
+%%      OJO: el idioma no es libre, lo fija el grado.
+%%        pregrado  -> sólo español   (lang=english da error)
+%%        magíster  -> ambos          (por defecto español)
+%%        doctorado -> sólo inglés    (lang=spanish da error)
+%%      Por eso normalmente NO necesitas escribir lang=: el valor
+%%      correcto se deduce solo. Sólo el magíster tiene elección.
+%%
+%%  career = ...                            (por defecto: civil-electrica)
+%%      Sólo aplica a degree=bachelor, donde la portada lleva el
+%%      nombre de la carrera. Se ignora en magíster y doctorado.
+%%      Valores posibles:
+%%        electrica                 -> Ingeniería Eléctrica
+%%        electronica               -> Ingeniería Electrónica
+%%        civil-electrica           -> Ingeniería Civil Eléctrica
+%%        civil-electronica         -> Ingeniería Civil Electrónica
+%%        civil-telecomunicaciones  -> Ingeniería Civil en Telecomunicaciones
+%%
+%%  Si escribes mal cualquiera de los tres valores, la clase
+%%  detiene la compilación con un mensaje que dice cuáles son los
+%%  válidos. Es a propósito: un error silencioso te dejaría con
+%%  una portada incorrecta sin que te dieras cuenta.
+%%
+%%  EJEMPLOS
+%%    Memoria de pregrado, Ingeniería Civil Eléctrica:
+%%      \documentclass[degree=bachelor, career=civil-electrica]{pucvthesis}
+%%    Tesis de magíster en español:
+%%      \documentclass[degree=master]{pucvthesis}
+%%    Tesis de doctorado (siempre en inglés):
+%%      \documentclass[degree=phd]{pucvthesis}
+%%
+%%  El ejemplo de abajo es un magíster en español. lang=spanish va
+%%  escrito aunque sea el valor por defecto, para dejar visible que
+%%  el magíster es el único grado donde tienes la opción: cámbialo
+%%  a lang=english y el documento entero se traduce.
+%%
+%%  Si lo haces, acuérdate de cambiar también el par de resúmenes
+%%  más abajo (está indicado dónde).
+%%------------------------------------------------------------
+\documentclass[degree=master, lang=spanish]{pucvthesis}
+
+
+%%============================================================
+%%  2. PAQUETES ADICIONALES
+%%============================================================
+%%
+%%  La clase ya carga lo esencial (idioma, márgenes, encabezados,
+%%  tipografía, hyperref). Aquí van los paquetes que dependen de
+%%  lo que TÚ escribas. Puedes agregar los que necesites.
+%%------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsfonts}  % ecuaciones y símbolos matemáticos
+\usepackage{booktabs}                    % tablas de calidad (\toprule, \midrule)
+\usepackage{subcaption}                  % subfiguras: (a), (b), (c)
+\usepackage{siunitx}                     % unidades: \SI{10}{\kilo\hertz}
+\usepackage{csquotes}                    % comillas tipográficas
+\usepackage{lipsum}                      % texto de relleno; BÓRRALO al escribir
+
+%% natbib maneja las citas. Las opciones importan: [numbers] da
+%% citas tipo [1] y [sort&compress] convierte [1,2,3] en [1-3].
+%% No las cambies sin cambiar también \bibliographystyle abajo.
+\usepackage[numbers,sort&compress]{natbib}
+
+
+%%------------------------------------------------------------
+%%  Dónde buscar las imágenes
+%%
+%%  Con esto, \includegraphics{esquema} encuentra
+%%  figures/esquema.pdf sin que escribas la carpeta ni la
+%%  extensión. Guarda TUS figuras en figures/.
+%%
+%%  Importante: no uses rutas que salgan de esta carpeta (../).
+%%  Toda la plantilla está pensada para que puedas comprimir el
+%%  directorio completo y entregarlo, y una ruta hacia afuera
+%%  rompe eso.
+%%------------------------------------------------------------
+\graphicspath{{figures/}{logos_pucv/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+
+%%============================================================
+%%  3. DATOS DE LA TESIS
+%%============================================================
+%%  Todo lo que aparece en la portada y en la página de firmas
+%%  se define aquí, no dentro del documento.
+%%------------------------------------------------------------
+
+%% Título. Usa \\ para forzar un salto de línea si el título es
+%% largo y quieres controlar dónde se corta.
+\title{Model Predictive Control Design for
+       Multilevel Power Converters}
+
+%% Tu nombre completo, como aparece en tu certificado.
+\author{Jane Elizabeth Smith}
+
+%% Profesor a cargo. La etiqueta cambia sola según el grado:
+%%   pregrado           -> "Profesor Guía"
+%%   magíster/doctorado -> "Director de Tesis"
+%% Tú siempre escribes \advisor; la clase pone el rótulo correcto.
+\advisor{Dr.\ Advisor Name, Ph.D.}
+
+%% Año de graduación.
+\degreeyear{2024}
+
+%% Mes (OPCIONAL). Si lo omites, la fecha queda sólo con el año.
+%%   \degreemonth{3}      -> "Marzo de 2024" / "March 2024"
+%%   \degreemonth{03}     -> lo mismo
+%%   \degreemonth{Marzo}  -> texto libre, tal cual lo escribes
+%% Usar el número es más seguro: se traduce solo al idioma del
+%% documento, así que sirve igual si después cambias lang=.
+\degreemonth{3}
+
+%%------------------------------------------------------------
+%%  Comisión evaluadora — SÓLO magíster y doctorado
+%%
+%%  Repite \addexaminator una vez por integrante. El primer
+%%  argumento es el nombre y el segundo su rol o filiación.
+%%  Aparecen en la portada y en la página de firmas, en el mismo
+%%  orden en que los escribas aquí.
+%%
+%%  En pregrado NO se usa: ahí va \correferente (ver abajo).
+%%  Si lo usas en pregrado, la clase avisa y lo ignora.
+%%------------------------------------------------------------
+\addexaminator{Prof.\ Internal Member One, Ph.D.}{Internal Member, PUCV}
+\addexaminator{Internal Member Two, Ph.D.}{Internal Member, PUCV}
+\addexaminator{Prof.\ External Member, Ph.D.}{External Member, MIT}
+
+%%------------------------------------------------------------
+%%  Correferente — SÓLO pregrado, y opcional
+%%
+%%  Descomenta la línea siguiente si tu memoria tiene
+%%  correferente. Si la dejas comentada, esa línea simplemente no
+%%  aparece en la portada.
+%%------------------------------------------------------------
+% \correferente{Dra.\ Ana María Torres, Ph.D.}
+
+%%------------------------------------------------------------
+%%  Estilo bibliográfico
+%%
+%%  ieeetr es el estándar en ingeniería eléctrica: numera las
+%%  referencias por orden de aparición. Va junto con las opciones
+%%  de natbib de más arriba.
+%%------------------------------------------------------------
+\bibliographystyle{ieeetr}
+
+
+%%============================================================
+\begin{document}
+%%============================================================
+
+
+%%============================================================
+%%  4. PÁGINAS PRELIMINARES
+%%============================================================
+%%
+%%  \frontmatter hace dos cosas: numera estas páginas con romanos
+%%  (i, ii, iii...) y deja de numerar los capítulos. El cuerpo
+%%  vuelve a árabigos con \mainmatter más abajo.
+%%------------------------------------------------------------
+\frontmatter
+
+%% Portada. Obligatoria en todos los grados.
+\maketitlepage
+
+%% Página de firmas. Sólo magíster y doctorado: en pregrado la
+%% clase la omite sola y te avisa, así que puedes dejarla escrita
+%% aunque estés haciendo una memoria.
+%% Firman el profesor guía / director y cada integrante de la
+%% comisión evaluadora.
+\makesignaturepage
+
+%% Dedicatoria (opcional). Borra el bloque completo si no la
+%% quieres. El \\ corta la línea.
+\makededicationpage{%
+  To my family,\\
+  with gratitude.%
+}
+
+%% Agradecimientos (opcional).
+\begin{pucvacknowledgements}
+  \lipsum[1]
+\end{pucvacknowledgements}
+
+%%------------------------------------------------------------
+%%  Glosario de abreviaturas (opcional)
+%%
+%%  Una línea \abbrev{sigla}{significado} por entrada.
+%%
+%%  NO se ordenan solas: aparecen en el orden en que las
+%%  escribas, así que mantenlas alfabéticas tú.
+%%
+%%  Si tus siglas son largas y se encaraman sobre la definición,
+%%  ensancha la primera columna poniendo esto ANTES del entorno:
+%%      \setlength{\pucvabbrevwidth}{9em}
+%%------------------------------------------------------------
+\begin{pucvabbreviations}
+  \abbrev{ANPC}{Active Neutral-Point-Clamped}
+  \abbrev{FCS}{Finite Control Set}
+  \abbrev{MPC}{Model Predictive Control}
+  \abbrev{NPC}{Neutral-Point-Clamped}
+  \abbrev{PWM}{Pulse Width Modulation}
+  \abbrev{SVM}{Space Vector Modulation}
+  \abbrev{THD}{Total Harmonic Distortion}
+  \abbrev{VSI}{Voltage Source Inverter}
+\end{pucvabbreviations}
+
+%%------------------------------------------------------------
+%%  Resumen / Abstract
+%%
+%%  Hay tres entornos y se usan de a pares. Cuál te toca depende
+%%  del idioma de tu tesis:
+%%
+%%   Tesis en ESPAÑOL:          Tesis en INGLÉS:
+%%     pucvabstract   -> Resumen  pucvabstract -> Abstract
+%%     pucvabstracten -> Abstract pucvresumen  -> Resumen
+%%
+%%  Es decir: pucvabstract siempre es el resumen en el idioma de
+%%  tu tesis, y el otro entorno es la traducción obligatoria.
+%%  Ninguno traduce su título: pucvresumen siempre se titula
+%%  "Resumen" y pucvabstracten siempre "Abstract".
+%%
+%%  Este documento está en ESPAÑOL (lang=spanish arriba), así que
+%%  usa el par pucvabstract + pucvabstracten.
+%%
+%%  Si cambias a lang=english, reemplaza pucvabstracten por
+%%  pucvresumen: allí pucvabstract pasa a titularse "Abstract" y el
+%%  resumen en español lo aporta pucvresumen.
+%%
+%%  OJO: no uses los tres a la vez, ni el par equivocado. La clase
+%%  no te lo impide, simplemente imprime dos capítulos con el mismo
+%%  título y te enteras al mirar el índice.
+%%------------------------------------------------------------
+\begin{pucvabstract}
+  \lipsum[2]
+
+  \bigskip
+  \noindent\textbf{Palabras clave:} control predictivo basado en modelo,
+  convertidores de potencia multinivel, modulaci\'{o}n vectorial,
+  ingenier\'{i}a el\'{e}ctrica.
+\end{pucvabstract}
+
+%% Abstract en inglés, obligatorio en una tesis escrita en español.
+%% Su contenido se compone con silabación inglesa aunque el resto del
+%% documento esté en español.
+\begin{pucvabstracten}
+  \lipsum[3]
+
+  \bigskip
+  \noindent\textbf{Keywords:} model predictive control, multilevel power
+  converters, space vector modulation, electrical engineering.
+\end{pucvabstracten}
+
+%%------------------------------------------------------------
+%%  Índices
+%%
+%%  Se generan solos a partir de tus \chapter, \section, \caption.
+%%  No escribas nada dentro. Si aparecen vacíos o desactualizados,
+%%  te falta una pasada de pdflatex.
+%%
+%%  \listoffigures y \listoftables son opcionales: si tu tesis
+%%  casi no tiene figuras o tablas, coméntalos.
+%%------------------------------------------------------------
+\tableofcontents
+\listoffigures
+\listoftables
+
+
+%%============================================================
+%%  5. CUERPO DE LA TESIS
+%%============================================================
+%%
+%%  \mainmatter reinicia la numeración en 1 con números árabigos
+%%  y vuelve a numerar los capítulos.
+%%
+%%  Cada capítulo es un archivo aparte dentro de chapters/. Para
+%%  agregar uno nuevo: crea el archivo, empiézalo con \chapter{}
+%%  y agrégalo con \input aquí. El orden de estas líneas es el
+%%  orden en que aparecen en la tesis.
+%%
+%%  TRUCO: mientras escribes un capítulo, comenta los \input de
+%%  los demás. Compila mucho más rápido. Sólo recuerda
+%%  descomentarlos antes de entregar.
+%%
+%%  Nota: en \input se escribe la ruta SIN la extensión .tex.
+%%------------------------------------------------------------
+\mainmatter
+
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_conclusions}
+
+
+%%============================================================
+%%  6. BIBLIOGRAFÍA
+%%============================================================
+%%
+%%  Las referencias se escriben en references.bib, no aquí. En el
+%%  texto las citas con \cite{Rodriguez2002} y BibTeX arma la
+%%  lista con las que efectivamente citaste; las que no cites no
+%%  aparecen.
+%%
+%%  Las tres líneas previas a \bibliography no son decorativas:
+%%    \clearpage        empieza en una página nueva
+%%    \phantomsection   deja el enlace del PDF apuntando bien
+%%    \addcontentsline  hace que la bibliografía salga en el índice
+%%
+%%  Antes aquí decía \cleardoublepage, que además saltaba hasta la
+%%  siguiente página IMPAR. Eso servía cuando la plantilla era a doble
+%%  cara; ahora es a una cara (oneside) y ese salto sólo dejaría una
+%%  hoja en blanco sin ninguna razón.
+%%------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliography{references}
+
+
+%%============================================================
+%%  7. ANEXOS
+%%============================================================
+%%
+%%  \appendix cambia la numeración de capítulos a letras (A, B,
+%%  C...) y reinicia la de tablas, figuras y ecuaciones dentro de
+%%  cada anexo: la Tabla A.1 es la primera del Anexo A, no la
+%%  continuación de las del cuerpo. El encabezado de página
+%%  también cambia solo de "Capítulo" a "Apéndice".
+%%
+%%  Los anexos van después de la bibliografía.
+%%
+%%  Si tu tesis no lleva anexos, borra este bloque completo,
+%%  incluida la línea \appendix.
+%%------------------------------------------------------------
+\appendix
+
+\input{chapters/A1_parameters}
+\input{chapters/A2_derivation}
+
+
+\end{document}

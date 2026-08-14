@@ -1,0 +1,1030 @@
+%%============================================================
+%%  tutorial.tex — Guía de uso de la plantilla de tesis PUCV
+%%
+%%  Este documento NO es tu tesis: es la guía. Se compila aparte
+%%  de main.tex y explica paso a paso cómo usar la plantilla.
+%%
+%%      latexmk -pdf tutorial
+%%
+%%  Está escrito con la misma clase que vas a usar, así que el
+%%  PDF que produce es también una demostración: la portada, la
+%%  página de firmas, el glosario y los índices que ves aquí son
+%%  exactamente los que tendrá tu tesis.
+%%
+%%  Puedes borrar este archivo cuando ya no lo necesites.
+%%============================================================
+\documentclass[degree=master, lang=spanish]{pucvthesis}
+
+%% Paquetes de la plantilla (los mismos de main.tex)
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+
+%% Paquete extra, sólo para este tutorial: sirve para mostrar
+%% código LaTeX dentro de un PDF. Tu tesis no lo necesita.
+\usepackage{fancyvrb}
+
+%% Cajas de código usadas a lo largo de la guía.
+%% baselinestretch=1.0 evita que el interlineado 1,5 del cuerpo
+%% se aplique también al código y lo deje disperso.
+\DefineVerbatimEnvironment{codigo}{Verbatim}{%
+  frame=single,%
+  framesep=6pt,%
+  fontsize=\small,%
+  baselinestretch=1.0,%
+  xleftmargin=0pt%
+}
+
+%% Atajo para nombrar un comando dentro de un párrafo.
+\newcommand{\cmd}[1]{\texttt{\textbackslash #1}}
+%% Atajo para nombrar un archivo o carpeta.
+\newcommand{\archivo}[1]{\texttt{#1}}
+
+\graphicspath{{figures/}{logos_pucv/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+%%------------------------------------------------------------
+%%  Datos de portada de ESTE tutorial.
+%%  Fíjate en que son exactamente los comandos que el capítulo 3
+%%  te explica: esta portada es el ejemplo trabajando.
+%%------------------------------------------------------------
+\title{Gu\'{i}a de Uso de la Plantilla de Tesis\\
+       Escuela de Ingenier\'{i}a El\'{e}ctrica PUCV}
+
+\author{Escuela de Ingenier\'{i}a El\'{e}ctrica}
+
+\advisor{Nombre del Profesor Gu\'{i}a o Director}
+
+\degreeyear{2026}
+\degreemonth{3}
+
+\addexaminator{Nombre del Primer Integrante}{Miembro Interno, PUCV}
+\addexaminator{Nombre del Segundo Integrante}{Miembro Externo}
+
+\bibliographystyle{ieeetr}
+
+%%============================================================
+\begin{document}
+%%============================================================
+
+\frontmatter
+
+\maketitlepage
+
+\makesignaturepage
+
+\makededicationpage{%
+  A quienes est\'{a}n empezando a escribir su tesis\\
+  y no saben por d\'{o}nde partir.%
+}
+
+\begin{pucvacknowledgements}
+  Esta p\'{a}gina existe para mostrarte c\'{o}mo se ve la secci\'{o}n de
+  agradecimientos. En tu tesis, aqu\'{i} va lo que quieras decir: es la
+  \'{u}nica parte del documento donde nadie te va a corregir el estilo.
+
+  Es opcional. Si no la quieres, borra el entorno completo de tu
+  \archivo{main.tex} y no queda ning\'{u}n rastro.
+\end{pucvacknowledgements}
+
+%%------------------------------------------------------------
+%% Glosario. Lo aprovechamos para algo genuinamente útil: los
+%% archivos que LaTeX deja en la carpeta y qué significa cada uno.
+%%------------------------------------------------------------
+\setlength{\pucvabbrevwidth}{5em}
+\begin{pucvabbreviations}
+  \abbrev{.tex}{Archivo fuente. Lo escribes t\'{u}.}
+  \abbrev{.cls}{La clase: define el formato institucional. No se edita.}
+  \abbrev{.bib}{Base de datos bibliogr\'{a}fica. Aqu\'{i} van tus referencias.}
+  \abbrev{.pdf}{El documento final.}
+  \abbrev{.aux}{Auxiliar: guarda n\'{u}meros de p\'{a}gina y referencias entre pasadas.}
+  \abbrev{.log}{Bit\'{a}cora de la compilaci\'{o}n. Aqu\'{i} se leen los errores.}
+  \abbrev{.toc}{\'{I}ndice de contenidos generado autom\'{a}ticamente.}
+  \abbrev{.lof}{\'{I}ndice de figuras.}
+  \abbrev{.lot}{\'{I}ndice de tablas.}
+  \abbrev{.bbl}{Bibliograf\'{i}a ya formateada, producida por BibTeX.}
+\end{pucvabbreviations}
+
+\begin{pucvabstract}
+  Esta gu\'{i}a explica, paso a paso, c\'{o}mo usar la plantilla de tesis de la
+  Escuela de Ingenier\'{i}a El\'{e}ctrica de la PUCV: c\'{o}mo configurarla
+  seg\'{u}n tu grado acad\'{e}mico, qu\'{e} datos alimentan la portada, qu\'{e}
+  p\'{a}ginas preliminares existen, c\'{o}mo se organiza el cuerpo del
+  documento, c\'{o}mo funcionan las citas y los anexos, y qu\'{e} hacer cuando
+  la compilaci\'{o}n falla.
+
+  Est\'{a} escrita con la misma clase que vas a usar, de modo que el PDF que
+  tienes al frente es al mismo tiempo la explicaci\'{o}n y el ejemplo.
+
+  \bigskip
+  \noindent\textbf{Palabras clave:} plantilla de tesis, LaTeX, PUCV,
+  Ingenier\'{i}a El\'{e}ctrica.
+\end{pucvabstract}
+
+\begin{pucvabstracten}
+  This guide explains, step by step, how to use the thesis template of the
+  School of Electrical Engineering at PUCV: how to configure it for your
+  degree, which commands feed the title page, which front matter pages
+  exist, how the body is organised, how citations and appendices work, and
+  what to do when compilation fails.
+
+  It is written with the very class you will use, so the PDF in front of you
+  is both the explanation and the example.
+
+  \bigskip
+  \noindent\textbf{Keywords:} thesis template, LaTeX, PUCV,
+  Electrical Engineering.
+\end{pucvabstracten}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+
+%%============================================================
+\mainmatter
+%%============================================================
+
+
+%%============================================================
+\chapter{Antes de Empezar}
+\label{ch:antes}
+%%============================================================
+
+Esta plantilla produce un documento con el formato institucional de la
+Escuela de Ingenier\'{i}a El\'{e}ctrica: portada, p\'{a}gina de firmas,
+m\'{a}rgenes para empaste, encabezados e \'{i}ndices. T\'{u} te ocupas del
+contenido; el formato ya est\'{a} resuelto.
+
+Sirve para los tres grados: memoria de pregrado, tesis de mag\'{i}ster y
+tesis de doctorado. Cu\'{a}l de los tres produce lo decides con una sola
+l\'{i}nea, que veremos en el Cap\'{i}tulo~\ref{ch:configuracion}.
+
+\section{Qu\'{e} hay en la carpeta}
+\label{sec:carpeta}
+
+La carpeta es \textbf{autocontenida}: no depende de ning\'{u}n archivo de
+afuera. Puedes copiarla, comprimirla o subirla completa a Overleaf.
+
+\begin{codigo}
+main.tex            <- el archivo principal, el que compilas
+tutorial.tex        <- esta guia
+README.md           <- referencia rapida
+pucvthesis.cls   <- la clase: NO la edites
+references.bib      <- tus referencias bibliograficas
+chapters/           <- un .tex por capitulo y por anexo
+figures/            <- tus imagenes (trae una de ejemplo)
+logos_pucv/         <- el escudo de la portada
+\end{codigo}
+
+De todo eso, los archivos que vas a tocar son \archivo{main.tex}, los de
+\archivo{chapters/}, tus im\'{a}genes en \archivo{figures/} y
+\archivo{references.bib}. Nada m\'{a}s.
+
+\subsection{Por qu\'{e} no se edita el .cls}
+\label{subsec:nocls}
+
+El archivo \archivo{pucvthesis.cls} es de donde sale el formato
+institucional. Todo lo que un estudiante necesita cambiar se controla desde
+\archivo{main.tex} mediante opciones y comandos. Si sientes que necesitas
+modificar la clase, lo m\'{a}s probable es que exista una opci\'{o}n que hace
+lo que buscas: revisa esta gu\'{i}a o el \archivo{README.md} antes de
+tocarla.
+
+\section{C\'{o}mo compilar}
+\label{sec:compilar}
+
+La forma m\'{a}s simple es dejar que \texttt{latexmk} se encargue:
+
+\begin{codigo}
+latexmk -pdf main
+\end{codigo}
+
+Si tu editor no lo tiene, la secuencia manual es:
+
+\begin{codigo}
+pdflatex main
+bibtex   main
+pdflatex main
+pdflatex main
+\end{codigo}
+
+\subsection{Por qu\'{e} pdflatex va tres veces}
+\label{subsec:pasadas}
+
+No es un error ni una supersticion. LaTeX no sabe en qu\'{e} p\'{a}gina va a
+quedar una figura hasta que termina de componer el documento, as\'{i} que
+durante una pasada \emph{anota} los n\'{u}meros en un archivo auxiliar y
+reci\'{e}n en la siguiente los usa.
+
+Por eso, si compilas una sola vez, ves \texttt{??} donde deber\'{i}a ir un
+n\'{u}mero de figura, y el \'{i}ndice sale vac\'{i}o. La regla pr\'{a}ctica es
+simple: \textbf{si algo aparece como \texttt{??} o \texttt{[?]}, compila de
+nuevo}.
+
+\subsection{Limpiar la carpeta}
+\label{subsec:limpiar}
+
+LaTeX deja bastante basura temporal (los \texttt{.aux}, \texttt{.log},
+\texttt{.toc} del glosario de esta gu\'{i}a). Se regeneran solos y no se
+entregan. Para borrarlos:
+
+\begin{codigo}
+latexmk -C
+\end{codigo}
+
+Si algo empieza a fallar de forma inexplicable despu\'{e}s de un cambio,
+limpiar y compilar desde cero es lo primero que hay que probar.
+
+\subsection{Overleaf}
+\label{subsec:overleaf}
+
+Sube la carpeta comprimida, marca \archivo{main.tex} como documento
+principal y elige \textbf{pdfLaTeX} como compilador. Overleaf hace las
+pasadas solo.
+
+
+%%============================================================
+\chapter{Configurar tu Tipo de Tesis}
+\label{ch:configuracion}
+%%============================================================
+
+Todo se decide en la primera l\'{i}nea de c\'{o}digo de
+\archivo{main.tex}:
+
+\begin{codigo}
+\documentclass[degree=master, lang=spanish]{pucvthesis}
+\end{codigo}
+
+Hay tres opciones y ninguna es decorativa: cambian la redacci\'{o}n de la
+portada, los roles de supervisi\'{o}n y el idioma del documento.
+
+\section{degree: qu\'{e} est\'{a}s escribiendo}
+\label{sec:degree}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Valores de \texttt{degree} y su efecto en la portada.}
+  \label{tab:degree}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Valor} & \textbf{Documento} \\
+    \midrule
+    \texttt{bachelor} & Memoria de pregrado \\
+    \texttt{master}   & Tesis de Mag\'{i}ster \\
+    \texttt{phd}      & Tesis de Doctorado \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Si no escribes \texttt{degree}, la plantilla asume \texttt{bachelor}.
+
+\section{career: s\'{o}lo pregrado}
+\label{sec:career}
+
+En pregrado la portada lleva el nombre de tu carrera, y se elige con
+\texttt{career}:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Carreras de la Escuela de Ingenier\'{i}a El\'{e}ctrica.}
+  \label{tab:career}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Valor} & \textbf{Se imprime en la portada} \\
+    \midrule
+    \texttt{electrica}                & Ingenier\'{i}a El\'{e}ctrica \\
+    \texttt{electronica}              & Ingenier\'{i}a Electr\'{o}nica \\
+    \texttt{civil-electrica}          & Ingenier\'{i}a Civil El\'{e}ctrica \\
+    \texttt{civil-electronica}        & Ingenier\'{i}a Civil Electr\'{o}nica \\
+    \texttt{civil-telecomunicaciones} & Ingenier\'{i}a Civil en Telecomunicaciones \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Se imprime el nombre de la \textbf{carrera}, no el del t\'{i}tulo
+(``Ingeniero Civil El\'{e}ctrico''). As\'{i} la portada queda correcta sin
+importar qui\'{e}n la escriba. En mag\'{i}ster y doctorado esta opci\'{o}n se
+ignora.
+
+\section{lang: el idioma lo fija el grado}
+\label{sec:lang}
+
+Esta es la parte que m\'{a}s confusi\'{o}n causa, as\'{i} que vale la pena
+detenerse: \textbf{el idioma no es una elecci\'{o}n libre}. Cada grado tiene
+un idioma obligatorio, y la plantilla lo hace cumplir.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Idioma permitido seg\'{u}n el grado.}
+  \label{tab:lang}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Grado} & \textbf{Permitido} & \textbf{Si omites lang} & \textbf{Si pides el otro} \\
+    \midrule
+    \texttt{bachelor} & s\'{o}lo espa\~{n}ol & espa\~{n}ol & error \\
+    \texttt{master}   & cualquiera           & espa\~{n}ol & --- \\
+    \texttt{phd}      & s\'{o}lo ingl\'{e}s  & ingl\'{e}s  & error \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La consecuencia pr\'{a}ctica es que \textbf{casi nunca necesitas escribir
+\texttt{lang=}}: el valor correcto se deduce del grado. El mag\'{i}ster es el
+\'{u}nico caso con elecci\'{o}n real, y es tambi\'{e}n el \'{u}nico donde
+tiene sentido declararlo.
+
+Que tu tesis est\'{e} en ingl\'{e}s no te libra del resumen en espa\~{n}ol:
+para eso existe el entorno \texttt{pucvresumen}, que vemos en la
+secci\'{o}n~\ref{sec:resumenes}.
+
+\section{Qu\'{e} pasa si te equivocas}
+\label{sec:errores_opciones}
+
+La compilaci\'{o}n se detiene con un mensaje que te dice cu\'{a}les son los
+valores v\'{a}lidos:
+
+\begin{codigo}
+! Class pucvthesis Error: Unknown option degree=magister.
+   Valid values are: bachelor, master, phd.
+   Falling back to degree=bachelor.
+\end{codigo}
+
+Esto es deliberado. Un error silencioso te dejar\'{i}a con una portada mal
+armada sin que te enteres hasta el d\'{i}a de la impresi\'{o}n.
+
+\section{Ejemplos completos}
+\label{sec:ejemplos_config}
+
+\begin{codigo}
+% Memoria de pregrado, Ingenieria Civil Electrica
+\documentclass[degree=bachelor, career=civil-electrica]{pucvthesis}
+
+% Tesis de magister en espanol (lang= es innecesario: es el defecto)
+\documentclass[degree=master]{pucvthesis}
+
+% Tesis de magister en ingles (aqui si hay que declararlo)
+\documentclass[degree=master, lang=english]{pucvthesis}
+
+% Tesis de doctorado (siempre en ingles)
+\documentclass[degree=phd]{pucvthesis}
+\end{codigo}
+
+
+%%============================================================
+\chapter{Los Datos de la Portada}
+\label{ch:portada}
+%%============================================================
+
+Todo lo que aparece en la portada y en la p\'{a}gina de firmas se define en
+el \textbf{pre\'{a}mbulo}: la zona de \archivo{main.tex} que va antes de
+\cmd{begin\{document\}}. No dentro del documento.
+
+\section{Los cuatro obligatorios}
+\label{sec:obligatorios}
+
+\begin{codigo}
+\title{Titulo completo de la tesis}
+\author{Tu Nombre Completo}
+\advisor{Dr. Nombre del Profesor}
+\degreeyear{2026}
+\end{codigo}
+
+Si tu t\'{i}tulo es largo y quieres controlar d\'{o}nde se corta, usa
+\cmd{\textbackslash} para forzar el salto:
+
+\begin{codigo}
+\title{Diseno de un Controlador Predictivo\\
+       para Convertidores Multinivel}
+\end{codigo}
+
+\subsection{advisor cambia de r\'{o}tulo solo}
+\label{subsec:advisor}
+
+T\'{u} siempre escribes \cmd{advisor}. La clase decide c\'{o}mo etiquetarlo
+seg\'{u}n el grado, porque pregrado y postgrado se supervisan distinto:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Roles de supervisi\'{o}n seg\'{u}n el grado.}
+  \label{tab:supervision}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Grado} & \textbf{R\'{o}tulo de \cmd{advisor}} & \textbf{Segundo rol} \\
+    \midrule
+    Pregrado   & Profesor Gu\'{i}a    & Correferente \\
+    Postgrado  & Director de Tesis    & Comisi\'{o}n Evaluadora \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{El mes es opcional}
+\label{sec:mes}
+
+Sin \cmd{degreemonth}, la fecha de la portada queda s\'{o}lo con el a\~{n}o.
+Con \'{e}l, se antepone el mes:
+
+\begin{codigo}
+\degreemonth{3}        % "Marzo de 2026" / "March 2026"
+\degreemonth{03}       % identico al anterior
+\degreemonth{Marzo}    % texto libre, tal cual lo escribas
+\end{codigo}
+
+Conviene usar el \textbf{n\'{u}mero}: se traduce solo al idioma del
+documento, as\'{i} que sigue correcto si m\'{a}s adelante cambias
+\texttt{lang}. Con texto libre, en cambio, quedas t\'{u} a cargo.
+
+\section{Comisi\'{o}n evaluadora}
+\label{sec:comision}
+
+En mag\'{i}ster y doctorado, una l\'{i}nea por integrante. El primer
+argumento es el nombre y el segundo su rol o filiaci\'{o}n:
+
+\begin{codigo}
+\addexaminator{Prof. Nombre Uno, Ph.D.}{Miembro Interno, PUCV}
+\addexaminator{Prof. Nombre Dos, Ph.D.}{Miembro Externo, USM}
+\end{codigo}
+
+Aparecen en la portada y en la p\'{a}gina de firmas, en el mismo orden en que
+las escribas. La portada de esta gu\'{i}a los muestra funcionando.
+
+En pregrado no se usa: ah\'{i} va el correferente, que es opcional.
+
+\begin{codigo}
+\correferente{Dra. Ana Maria Torres, Ph.D.}
+\end{codigo}
+
+Si no lo defines, esa l\'{i}nea simplemente no aparece.
+
+\section{Cu\'{a}ntos integrantes caben}
+\label{sec:limites}
+
+Las dos p\'{a}ginas tienen l\'{i}mites distintos, y conviene conocerlos
+porque el desborde \textbf{no genera ninguna advertencia}:
+
+\begin{itemize}
+  \item \textbf{Portada:} hasta 8 integrantes (7 si tu t\'{i}tulo ocupa tres
+        l\'{i}neas).
+  \item \textbf{P\'{a}gina de firmas:} 16 o m\'{a}s. Sobre 4 integrantes pasa
+        sola a dos columnas, y el profesor gu\'{i}a conserva su franja
+        completa arriba.
+\end{itemize}
+
+Si te pasas del l\'{i}mite de la portada, el s\'{i}ntoma es que la fecha del
+pie se va sola a una p\'{a}gina aparte. Rev\'{i}sala con el ojo antes de
+entregar.
+
+
+%%============================================================
+\chapter{Las P\'{a}ginas Preliminares}
+\label{ch:preliminares}
+%%============================================================
+
+Son las p\'{a}ginas que van antes del primer cap\'{i}tulo. Se numeran con
+romanos (i, ii, iii\ldots) y viven entre \cmd{frontmatter} y
+\cmd{mainmatter}.
+
+\begin{codigo}
+\frontmatter
+
+\maketitlepage
+\makesignaturepage
+\makededicationpage{A mi familia.}
+
+\begin{pucvacknowledgements} ... \end{pucvacknowledgements}
+\begin{pucvabbreviations}    ... \end{pucvabbreviations}
+\begin{pucvabstract}         ... \end{pucvabstract}
+\begin{pucvresumen}          ... \end{pucvresumen}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\end{codigo}
+
+De todas ellas, s\'{o}lo la portada es obligatoria. Las dem\'{a}s se borran
+sin consecuencias si tu tesis no las lleva.
+
+\section{Portada y p\'{a}gina de firmas}
+\label{sec:portada_firmas}
+
+\cmd{maketitlepage} arma la portada con los datos del
+Cap\'{i}tulo~\ref{ch:portada}. \cmd{makesignaturepage} arma la p\'{a}gina de
+firmas, que repite la composici\'{o}n de la portada sin el escudo y agrega
+una l\'{i}nea de firma por cada persona que debe aprobar: el profesor gu\'{i}a
+o director \textbf{y} cada integrante de la comisi\'{o}n.
+
+La p\'{a}gina de firmas s\'{o}lo existe en mag\'{i}ster y doctorado. En
+pregrado la clase la omite sola y deja un aviso en el \texttt{.log}, as\'{i}
+que puedes dejar la l\'{i}nea escrita sin romper nada.
+
+\section{Resumen y Abstract: cu\'{a}l va con cu\'{a}l}
+\label{sec:resumenes}
+
+Hay tres entornos y se usan \textbf{de a pares}. Cu\'{a}l te toca depende del
+idioma de tu tesis:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Qu\'{e} par de res\'{u}menes usar seg\'{u}n el idioma.}
+  \label{tab:resumenes}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Tu tesis est\'{a} en} & \textbf{Usa} & \textbf{Y adem\'{a}s} \\
+    \midrule
+    Espa\~{n}ol & \texttt{pucvabstract} $\to$ Resumen  & \texttt{pucvabstracten} $\to$ Abstract \\
+    Ingl\'{e}s  & \texttt{pucvabstract} $\to$ Abstract & \texttt{pucvresumen} $\to$ Resumen \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La regla en una frase: \texttt{pucvabstract} es siempre el resumen \emph{en
+el idioma de tu tesis}, y el otro entorno es la traducci\'{o}n obligatoria.
+
+Los dos entornos de traducci\'{o}n nunca traducen su propio t\'{i}tulo:
+\texttt{pucvresumen} siempre se titula ``Resumen'' y
+\texttt{pucvabstracten} siempre ``Abstract''. Adem\'{a}s componen su
+contenido con la silabaci\'{o}n del idioma que corresponde, aunque el resto
+del documento est\'{e} en el otro.
+
+No uses los tres a la vez: te quedar\'{i}an dos cap\'{i}tulos con el mismo
+t\'{i}tulo. La clase no te lo impide, simplemente los imprime.
+
+\section{El glosario de abreviaturas}
+\label{sec:glosario}
+
+Una l\'{i}nea \cmd{abbrev} por entrada: primero la sigla, despu\'{e}s su
+significado.
+
+\begin{codigo}
+\begin{pucvabbreviations}
+  \abbrev{MPC}{Model Predictive Control}
+  \abbrev{THD}{Total Harmonic Distortion}
+\end{pucvabbreviations}
+\end{codigo}
+
+Dos advertencias importantes:
+
+\begin{enumerate}
+  \item \textbf{No se ordenan solas.} Aparecen en el orden en que las
+        escribas, as\'{i} que mantenerlas alfab\'{e}ticas es tarea tuya.
+  \item Si tus siglas son largas y se encaraman sobre la definici\'{o}n,
+        ensancha la primera columna \emph{antes} del entorno:
+\end{enumerate}
+
+\begin{codigo}
+\setlength{\pucvabbrevwidth}{9em}
+\end{codigo}
+
+El glosario de esta gu\'{i}a usa \texttt{5em} y lista las extensiones de
+archivo que vas a ver en tu carpeta.
+
+\section{Los \'{i}ndices}
+\label{sec:indices}
+
+\cmd{tableofcontents}, \cmd{listoffigures} y \cmd{listoftables} se generan
+solos a partir de tus \cmd{chapter}, \cmd{section} y \cmd{caption}. No
+escribas nada dentro.
+
+Los dos \'{u}ltimos son opcionales: si tu tesis casi no tiene figuras o
+tablas, com\'{e}ntalos.
+
+
+%%============================================================
+\chapter{Escribir el Cuerpo}
+\label{ch:cuerpo}
+%%============================================================
+
+\cmd{mainmatter} reinicia la numeraci\'{o}n en 1 con n\'{u}meros
+\'{a}rabigos y vuelve a numerar los cap\'{i}tulos.
+
+\section{Un archivo por cap\'{i}tulo}
+\label{sec:capitulos}
+
+Los cap\'{i}tulos no se escriben dentro de \archivo{main.tex}: cada uno vive
+en su propio archivo dentro de \archivo{chapters/} y se incorpora con
+\cmd{input}.
+
+\begin{codigo}
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_conclusions}
+\end{codigo}
+
+La ruta va \textbf{sin} la extensi\'{o}n \texttt{.tex}, y el orden de estas
+l\'{i}neas es el orden de la tesis. Para agregar un cap\'{i}tulo: crea el
+archivo, emp\'{i}ezalo con \cmd{chapter\{\}} y agrega su \cmd{input} aqu\'{i}.
+
+\begin{quote}
+\textbf{Truco.} Mientras escribes un cap\'{i}tulo, comenta los \cmd{input} de
+los dem\'{a}s. Compila mucho m\'{a}s r\'{a}pido, sobre todo cuando la tesis
+crece. S\'{o}lo acu\'{e}rdate de descomentarlos antes de entregar.
+\end{quote}
+
+\section{Secciones y referencias cruzadas}
+\label{sec:referencias}
+
+Un cap\'{i}tulo se estructura con \cmd{chapter}, \cmd{section} y
+\cmd{subsection}. Pon un \cmd{label} despu\'{e}s de cada uno que quieras
+citar despu\'{e}s:
+
+\begin{codigo}
+\chapter{Introduccion}
+\label{ch:introduccion}
+
+\section{Motivacion}
+\label{sec:motivacion}
+\end{codigo}
+
+Y te refieres a ellos con \cmd{ref}, que imprime el n\'{u}mero:
+
+\begin{codigo}
+Como se vio en el Capitulo~\ref{ch:introduccion}...
+La Figura~\ref{fig:esquema} muestra...
+segun la ecuacion~\eqref{eq:modelo}
+\end{codigo}
+
+Usa siempre \texttt{\textasciitilde} antes de \cmd{ref}: es un espacio que no
+se puede partir, as\'{i} que el n\'{u}mero nunca queda hu\'{e}rfano al
+comienzo de una l\'{i}nea.
+
+La gran ventaja es que \textbf{nunca escribes un n\'{u}mero a mano}. Si
+reordenas los cap\'{i}tulos, todas las referencias se actualizan solas en la
+siguiente compilaci\'{o}n.
+
+Para no perderte, conviene un prefijo por tipo: \texttt{ch:} cap\'{i}tulos,
+\texttt{sec:} secciones, \texttt{fig:} figuras, \texttt{tab:} tablas,
+\texttt{eq:} ecuaciones, \texttt{app:} anexos.
+
+\section{Figuras}
+\label{sec:figuras}
+
+Guarda la imagen en \archivo{figures/} y esc\'{i}bela as\'{i}:
+
+\begin{codigo}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{esquema}
+  \caption{Descripcion de la figura.}
+  \label{fig:esquema}
+\end{figure}
+\end{codigo}
+
+No escribas la carpeta ni la extensi\'{o}n: \cmd{graphicspath} ya las
+resuelve. Y usa un ancho \emph{relativo} a \cmd{textwidth}, para que la
+figura escale con los m\'{a}rgenes en vez de quedar fija en cent\'{i}metros.
+
+La Figura~\ref{fig:escudo} es un ejemplo real, compuesto con ese mismo
+c\'{o}digo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.28\textwidth]{Escudo_PUCV-2016__Perfil Redes TW_FB}
+  \caption{Escudo institucional, incluido como ejemplo de figura. Es el mismo
+           archivo que usa la portada.}
+  \label{fig:escudo}
+\end{figure}
+
+\begin{quote}
+\textbf{Ojo con el orden.} El \cmd{label} va \emph{despu\'{e}s} del
+\cmd{caption}. Si lo pones antes, el n\'{u}mero que imprima \cmd{ref} no va a
+corresponder a la figura.
+\end{quote}
+
+El \texttt{[htbp]} le dice a LaTeX d\'{o}nde puede poner la figura:
+\emph{here}, \emph{top}, \emph{bottom}, \emph{page}. LaTeX decide por
+s\'{i} mismo, y es normal que una figura no quede exactamente donde la
+escribiste: por eso se referencia por n\'{u}mero y no como ``la figura de
+abajo''.
+
+\section{Tablas}
+\label{sec:tablas}
+
+\begin{codigo}
+\begin{table}[htbp]
+  \centering
+  \caption{Descripcion de la tabla.}
+  \label{tab:datos}
+  \begin{tabular}{lcr}
+    \toprule
+    Columna A & Columna B & Columna C \\
+    \midrule
+    dato & dato & dato \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{codigo}
+
+La diferencia con las figuras: en tablas el \cmd{caption} va
+\textbf{arriba}. Las l\'{i}neas \cmd{toprule}, \cmd{midrule} y
+\cmd{bottomrule} vienen de \texttt{booktabs} y son las que dan el aspecto
+limpio; evita las l\'{i}neas verticales.
+
+Las letras entre llaves definen la alineaci\'{o}n de cada columna:
+\texttt{l} izquierda, \texttt{c} centrada, \texttt{r} derecha. Todas las
+tablas de esta gu\'{i}a est\'{a}n hechas as\'{i}.
+
+\section{Ecuaciones y unidades}
+\label{sec:ecuaciones}
+
+Una ecuaci\'{o}n numerada:
+
+\begin{codigo}
+\begin{equation}
+  i(k+1) = a\,i(k) + b\,\bigl(v_c(k) - v_g(k)\bigr)
+  \label{eq:modelo}
+\end{equation}
+\end{codigo}
+
+que se compone as\'{i}:
+
+\begin{equation}
+  i(k+1) = a\,i(k) + b\,\bigl(v_{c}(k) - v_{g}(k)\bigr)
+  \label{eq:modelo}
+\end{equation}
+
+y se cita con \cmd{eqref}, que agrega los par\'{e}ntesis solo:
+la ecuaci\'{o}n~\eqref{eq:modelo}.
+
+Para las unidades, usa \texttt{siunitx} en vez de escribirlas a mano: se
+encarga del espacio fino entre n\'{u}mero y unidad, y de la tipograf\'{i}a
+correcta.
+
+\begin{codigo}
+\SI{10}{\kilo\hertz}    \SI{5}{\milli\henry}    \SI{0.2}{\ohm}
+\end{codigo}
+
+Resultado: \SI{10}{\kilo\hertz}, \SI{5}{\milli\henry}, \SI{0.2}{\ohm}.
+
+
+%%============================================================
+\chapter{Bibliograf\'{i}a y Citas}
+\label{ch:bibliografia}
+%%============================================================
+
+Las referencias no se escriben en el texto: van en
+\archivo{references.bib}, y BibTeX arma la lista final.
+
+\section{Agregar una referencia}
+\label{sec:agregar_ref}
+
+Cada publicaci\'{o}n es una entrada del archivo \texttt{.bib}:
+
+\begin{codigo}
+@article{Rodriguez2002,
+  author  = {Rodriguez, Jose and Lai, Jih-Sheng and Peng, Fang Zheng},
+  title   = {Multilevel Inverters: A Survey of Topologies, Controls,
+             and Applications},
+  journal = {IEEE Transactions on Industrial Electronics},
+  year    = {2002},
+  volume  = {49},
+  number  = {4},
+  pages   = {724--738}
+}
+\end{codigo}
+
+\texttt{Rodriguez2002} es la \textbf{clave}: la eliges t\'{u} y es el nombre
+con que citas en el texto. Una convenci\'{o}n c\'{o}moda es apellido del
+primer autor m\'{a}s a\~{n}o.
+
+Casi ning\'{u}n buscador acad\'{e}mico te obliga a escribir esto a mano: IEEE
+Xplore, Google Scholar y Scopus exportan BibTeX directamente. Busca la
+opci\'{o}n ``Cite'' o ``Export'', elige BibTeX y pega el resultado en
+\archivo{references.bib}.
+
+\section{Citar en el texto}
+\label{sec:citar}
+
+\begin{codigo}
+... ha sido ampliamente estudiado \cite{Rodriguez2002}.
+... varios trabajos coinciden \cite{Rodriguez2002, Kouro2010}.
+\end{codigo}
+
+Que se compone as\'{i}: los convertidores multinivel han sido ampliamente
+estudiados \cite{Rodriguez2002}, y varios trabajos posteriores coinciden en
+su relevancia industrial \cite{Rodriguez2002, Kouro2010}.
+
+Con el estilo \texttt{ieeetr} las referencias se numeran por orden de
+aparici\'{o}n, que es lo habitual en ingenier\'{i}a el\'{e}ctrica. Adem\'{a}s,
+gracias a la opci\'{o}n \texttt{sort\&compress}, una cita m\'{u}ltiple como
+\texttt{[1,2,3]} se imprime autom\'{a}ticamente como \texttt{[1-3]}.
+
+\begin{quote}
+\textbf{S\'{o}lo se imprime lo que citas.} Una entrada que est\'{e} en el
+\texttt{.bib} pero que nunca cites no aparece en la bibliograf\'{i}a. Puedes
+acumular referencias sin ensuciar el documento final.
+\end{quote}
+
+Si una cita sale como \texttt{[?]}, no est\'{a} mal escrita: te falt\'{o}
+correr BibTeX. Ver la secci\'{o}n~\ref{subsec:pasadas}.
+
+
+%%============================================================
+\chapter{Anexos}
+\label{ch:anexos}
+%%============================================================
+
+Los anexos van despu\'{e}s de la bibliograf\'{i}a:
+
+\begin{codigo}
+\appendix
+\input{chapters/A1_parameters}
+\input{chapters/A2_derivation}
+\end{codigo}
+
+La l\'{i}nea \cmd{appendix} es la que hace todo el trabajo. A partir de
+ah\'{i}:
+
+\begin{itemize}
+  \item los cap\'{i}tulos se numeran con letras: A, B, C\ldots
+  \item tablas, figuras y ecuaciones reinician su numeraci\'{o}n dentro de
+        cada anexo, de modo que la Tabla~A.1 es la primera del Anexo~A y no
+        la continuaci\'{o}n de las del cuerpo;
+  \item el encabezado de p\'{a}gina cambia solo de ``Cap\'{i}tulo'' a
+        ``Ap\'{e}ndice''.
+\end{itemize}
+
+Por dentro, un anexo se escribe igual que un cap\'{i}tulo: empieza con
+\cmd{chapter\{\}} y usa las mismas secciones, figuras y tablas.
+
+La plantilla trae dos anexos de ejemplo en \archivo{chapters/}, uno con
+tablas de par\'{a}metros y otro con una deducci\'{o}n matem\'{a}tica. Si tu
+tesis no lleva anexos, borra el bloque completo de \archivo{main.tex},
+\textbf{incluida} la l\'{i}nea \cmd{appendix}.
+
+
+%%============================================================
+\chapter{Cuando Algo Falla}
+\label{ch:problemas}
+%%============================================================
+
+\section{C\'{o}mo leer un error}
+\label{sec:leer_error}
+
+Los errores de LaTeX asustan m\'{a}s de lo que deber\'{i}an, porque muestran
+muchas l\'{i}neas. La t\'{e}cnica es:
+
+\begin{enumerate}
+  \item Busca la \textbf{primera} l\'{i}nea que empieza con
+        \texttt{!}. Las que siguen suelen ser consecuencias, no la causa.
+  \item Mira el n\'{u}mero despu\'{e}s de \texttt{l.}: es la l\'{i}nea del
+        archivo donde LaTeX se detuvo. El problema real puede estar un poco
+        antes.
+  \item Si el mensaje no dice nada \'{u}til, comenta la mitad de lo que
+        agregaste y vuelve a compilar. Repitiendo eso acotas r\'{a}pido
+        d\'{o}nde est\'{a}.
+\end{enumerate}
+
+\section{Los m\'{a}s comunes}
+\label{sec:comunes}
+
+\begin{description}
+  \item[Aparece \texttt{??} o \texttt{[?]}] Falta una pasada de compilaci\'{o}n,
+    o falta correr BibTeX. Compila de nuevo, o usa \texttt{latexmk -pdf main}.
+
+  \item[El \'{i}ndice sale vac\'{i}o o viejo] Lo mismo: se llena con la
+    informaci\'{o}n de la pasada anterior.
+
+  \item[\texttt{Unknown option degree=...}] Escribiste mal una opci\'{o}n de
+    clase. Revisa la Tabla~\ref{tab:degree}.
+
+  \item[\texttt{lang=english is not available for degree=bachelor}] Pregrado
+    es s\'{o}lo en espa\~{n}ol. Quita \texttt{lang=english}.
+
+  \item[\texttt{lang=spanish is not available for degree=phd}] Doctorado es
+    s\'{o}lo en ingl\'{e}s. Quita \texttt{lang=spanish}.
+
+  \item[\texttt{File `xxx' not found}] La imagen no est\'{a} en
+    \archivo{figures/}, o el nombre no coincide. Revisa may\'{u}sculas y
+    extensi\'{o}n: en Linux y en Overleaf s\'{i} se distinguen.
+
+  \item[\texttt{Undefined control sequence}] Escribiste un comando que no
+    existe, casi siempre por un error de tipeo, o que necesita un paquete que
+    no cargaste.
+
+  \item[\texttt{makesignaturepage is not applicable...}] No es un error, es un
+    aviso: est\'{a}s en pregrado y esa p\'{a}gina no corresponde. Se ignora
+    sola.
+
+  \item[Todo falla de forma inexplicable] Limpia con \texttt{latexmk -C} y
+    compila desde cero. Los archivos auxiliares a veces quedan inconsistentes
+    despu\'{e}s de un cambio grande.
+\end{description}
+
+\section{Lo \'{u}ltimo antes de entregar}
+\label{sec:checklist}
+
+\begin{enumerate}
+  \item Compila desde cero: \texttt{latexmk -C} y despu\'{e}s
+        \texttt{latexmk -pdf main}.
+  \item Revisa que no quede ning\'{u}n \texttt{??} ni \texttt{[?]} en el PDF.
+  \item Revisa la portada con el ojo: nombres, a\~{n}o, comisi\'{o}n
+        completa, y que la fecha no se haya ido a otra p\'{a}gina.
+  \item Verifica que ya no quede texto de relleno de \cmd{lipsum}.
+  \item Revisa que no haya p\'{a}ginas en blanco inesperadas. La plantilla es
+        a una cara (\texttt{oneside}) y no inserta ninguna por su cuenta, as\'{i}
+        que si aparece una, la dej\'{o} un \cmd{clearpage} o un
+        \cmd{newpage} tuyo.
+  \item Revisa el \'{i}ndice: que todos los cap\'{i}tulos est\'{e}n y en el
+        orden correcto.
+\end{enumerate}
+
+
+%%============================================================
+%%  Bibliografía del tutorial
+%%============================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliography{references}
+
+
+%%============================================================
+%%  Anexo: resumen de comandos
+%%============================================================
+\appendix
+
+\chapter{Resumen de Comandos}
+\label{app:resumen}
+
+Todo lo de esta gu\'{i}a, en dos p\'{a}ginas.
+
+\section{Opciones de clase}
+\label{sec:res_opciones}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Opciones de \cmd{documentclass}.}
+  \label{tab:res_opciones}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Opci\'{o}n} & \textbf{Valores} & \textbf{Por defecto} \\
+    \midrule
+    \texttt{degree} & \texttt{bachelor}, \texttt{master}, \texttt{phd} & \texttt{bachelor} \\
+    \texttt{lang}   & \texttt{spanish}, \texttt{english}               & seg\'{u}n el grado \\
+    \texttt{career} & las cinco carreras                               & \texttt{civil-electrica} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Datos, en el pre\'{a}mbulo}
+\label{sec:res_datos}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comandos de metadatos.}
+  \label{tab:res_datos}
+  \begin{tabular}{llp{5.2cm}}
+    \toprule
+    \textbf{Comando} & \textbf{¿Obligatorio?} & \textbf{Notas} \\
+    \midrule
+    \cmd{title\{\}}       & s\'{i} & Usa \cmd{\textbackslash} para cortar l\'{i}nea \\
+    \cmd{author\{\}}      & s\'{i} & \\
+    \cmd{advisor\{\}}     & s\'{i} & El r\'{o}tulo cambia seg\'{u}n el grado \\
+    \cmd{degreeyear\{\}}  & s\'{i} & \\
+    \cmd{degreemonth\{\}} & no     & N\'{u}mero 1--12 o texto libre \\
+    \cmd{correferente\{\}}& no     & S\'{o}lo pregrado \\
+    \cmd{addexaminator\{\}\{\}} & no & S\'{o}lo postgrado; repetible \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{P\'{a}ginas y entornos}
+\label{sec:res_entornos}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comandos y entornos del documento.}
+  \label{tab:res_entornos}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Comando o entorno} & \textbf{T\'{i}tulo que imprime} \\
+    \midrule
+    \cmd{maketitlepage}        & portada \\
+    \cmd{makesignaturepage}    & p\'{a}gina de firmas (postgrado) \\
+    \cmd{makededicationpage\{\}} & dedicatoria, sin t\'{i}tulo \\
+    \texttt{pucvacknowledgements} & Agradecimientos / Acknowledgements \\
+    \texttt{pucvabbreviations}    & Glosario / Glossary \\
+    \texttt{pucvabstract}         & Resumen o Abstract, seg\'{u}n el idioma \\
+    \texttt{pucvabstracten}       & Abstract, siempre \\
+    \texttt{pucvresumen}          & Resumen, siempre \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Ajustes disponibles}
+\label{sec:res_ajustes}
+
+\begin{codigo}
+\setlength{\pucvabbrevwidth}{9em}   % ancho de la columna de siglas
+\end{codigo}
+
+Los colores institucionales \texttt{PUCVBlue}, \texttt{PUCVGold} y
+\texttt{PUCVWine} est\'{a}n definidos y disponibles para tus figuras y
+tablas. La plantilla no usa color en t\'{i}tulos ni en el texto corrido, y
+conviene mantenerlo as\'{i}.
+
+\end{document}

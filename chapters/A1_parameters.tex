@@ -1,0 +1,76 @@
+%%============================================================
+%% Appendix A — Prototype parameters
+%%
+%% Sample appendix: tables. Note how floats renumber inside an
+%% appendix — Table A.1 is the first table of Appendix A, not a
+%% continuation of the body's numbering.
+%%============================================================
+\chapter{Par\'{a}metros del Prototipo Experimental}
+\label{app:parametros}
+
+Este anexo re\'{u}ne los par\'{a}metros el\'{e}ctricos y de control del
+prototipo utilizado en la validaci\'{o}n experimental descrita en el
+Cap\'{i}tulo~\ref{ch:background}. Se incluyen para que los resultados
+reportados puedan reproducirse sin recurrir a fuentes externas.
+
+Obs\'{e}rvese que, dentro de un anexo, los flotantes se numeran con la
+letra correspondiente: la Tabla~\ref{tab:parametros_potencia} es la
+primera del Anexo~\ref{app:parametros} y no una continuaci\'{o}n de la
+numeraci\'{o}n del cuerpo del documento.
+
+% ---- Power stage -----------------------------------------------
+\section{Etapa de Potencia}
+\label{sec:parametros_potencia}
+
+La Tabla~\ref{tab:parametros_potencia} resume los par\'{a}metros del
+convertidor CHB de cinco niveles descrito en la
+secci\'{o}n~\ref{sec:convertidores}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Par\'{a}metros de la etapa de potencia del convertidor CHB
+           de cinco niveles.}
+  \label{tab:parametros_potencia}
+  \begin{tabular}{clr}
+    \toprule
+    \textbf{S\'{i}mbolo} & \textbf{Descripci\'{o}n} & \textbf{Valor} \\
+    \midrule
+    $V_{dc}$ & Tensi\'{o}n de bus continuo por celda & \SI{200}{\volt}        \\
+    $P_{n}$  & Potencia nominal                     & \SI{5}{\kilo\watt}     \\
+    $L_{f}$  & Inductancia de filtro de salida      & \SI{5}{\milli\henry}   \\
+    $R_{f}$  & Resistencia serie equivalente        & \SI{0.2}{\ohm}         \\
+    $C$      & Capacitancia por celda               & \SI{2200}{\micro\farad}\\
+    $f_{g}$  & Frecuencia de red                    & \SI{50}{\hertz}        \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---- Controller ------------------------------------------------
+\section{Par\'{a}metros del Controlador}
+\label{sec:parametros_control}
+
+Los valores de la Tabla~\ref{tab:parametros_control} corresponden al
+ajuste con el que se obtuvieron los resultados del
+Cap\'{i}tulo~\ref{ch:conclusiones}. El peso $\lambda_{u}$ pondera el
+esfuerzo de conmutaci\'{o}n en la funci\'{o}n de costo definida en la
+ecuaci\'{o}n~\eqref{eq:costo}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ajuste del controlador predictivo.}
+  \label{tab:parametros_control}
+  \begin{tabular}{clr}
+    \toprule
+    \textbf{S\'{i}mbolo} & \textbf{Descripci\'{o}n} & \textbf{Valor} \\
+    \midrule
+    $N$           & Horizonte de predicci\'{o}n       & 3                        \\
+    $T_{s}$       & Per\'{i}odo de muestreo           & \SI{100}{\micro\second}  \\
+    $f_{s}$       & Frecuencia de muestreo            & \SI{10}{\kilo\hertz}     \\
+    $\lambda_{u}$ & Peso del esfuerzo de conmutaci\'{o}n & 0{,}05                \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los par\'{a}metros restantes de la plataforma embebida (FPGA) se
+mantuvieron en sus valores por defecto y no influyen en los resultados
+reportados.

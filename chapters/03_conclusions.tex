@@ -1,0 +1,64 @@
+%%============================================================
+%% Chapter 3 — Conclusions
+%%============================================================
+\chapter{Conclusiones}
+\label{ch:conclusiones}
+
+Este cap\'{i}tulo presenta las conclusiones principales derivadas del
+trabajo realizado y propone l\'{i}neas de investigaci\'{o}n futura.
+
+\lipsum[6]
+
+% ---- Main conclusions -----------------------------------------
+\section{Conclusiones Principales}
+\label{sec:conclusiones_principales}
+
+A partir del trabajo realizado se pueden extraer las siguientes
+conclusiones:
+
+\begin{enumerate}
+  \item El modelo en espacio de estados derivado en el
+        Cap\'{i}tulo~\ref{ch:background} captura con fidelidad la
+        din\'{a}mica del convertidor CHB de cinco niveles tanto en
+        r\'{e}gimen permanente como en transitorio.
+
+  \item El controlador MPC con horizonte de predicci\'{o}n $N = 3$
+        logra un THD inferior al 2\,\% bajo variaciones de carga del
+        50\,\%, superando el desempe\~{n}o del controlador PI
+        convencional y del control directo de torque (DTC).
+
+  \item La implementaci\'{o}n en FPGA alcanza tiempos de c\'{o}mputo
+        inferiores a \SI{10}{\micro\second}, compatibles con
+        frecuencias de muestreo de \SI{10}{\kilo\hertz}, cumpliendo
+        el objetivo de la secci\'{o}n~\ref{sec:objetivos}.
+
+  \item El esquema de control propuesto es modular y escalable: puede
+        extenderse a convertidores de mayor n\'{u}mero de niveles sin
+        redise\~{n}o significativo del n\'{u}cleo del algoritmo.
+\end{enumerate}
+
+% ---- Future work ----------------------------------------------
+\section{Trabajo Futuro}
+\label{sec:trabajo_futuro}
+
+Las siguientes l\'{i}neas de investigaci\'{o}n se proponen como
+extensiones naturales del presente trabajo:
+
+\begin{itemize}
+  \item Extender el horizonte de predicci\'{o}n a $N > 5$ mediante
+        t\'{e}cnicas de reducci\'{o}n de complejidad computacional
+        (e.g., optimizaci\'{o}n basada en esferas o MPC expl\'{i}cito).
+
+  \item Incorporar restricciones de balanceo de voltaje en los
+        capacitores flotantes para topolog\'{i}as NPC de m\'{u}ltiples
+        niveles.
+
+  \item Evaluar el esquema de control propuesto en convertidores de
+        siete o m\'{a}s niveles e implementaciones \textit{back-to-back}
+        para aplicaciones de energ\'{i}a renovable.
+
+  \item Estudiar la robustez del controlador MPC ante incertidumbres
+        param\'{e}tricas e implementar un estimador de estado adaptivo.
+\end{itemize}
+
+\lipsum[7]

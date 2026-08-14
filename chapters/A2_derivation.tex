@@ -1,0 +1,93 @@
+%%============================================================
+%% Appendix B — State-space model derivation
+%%
+%% Sample appendix: multi-step mathematical derivation. Equations
+%% renumber per appendix too, so (B.1) is the first equation here.
+%%============================================================
+\chapter{Deducci\'{o}n del Modelo en Espacio de Estados}
+\label{app:deduccion}
+
+El modelo discreto empleado en la
+secci\'{o}n~\ref{subsec:modelo} se present\'{o} all\'{i} en su forma
+final. Este anexo desarrolla el paso intermedio, que se omiti\'{o} del
+cuerpo del documento por extensi\'{o}n.
+
+% ---- Continuous-time model -------------------------------------
+\section{Modelo en Tiempo Continuo}
+\label{sec:modelo_continuo}
+
+Aplicando la ley de tensiones de Kirchhoff al lazo de salida del
+convertidor, con $v_{c}(t)$ la tensi\'{o}n sintetizada por el
+convertidor y $v_{g}(t)$ la tensi\'{o}n de red, se obtiene
+
+\begin{equation}
+  L_{f}\,\frac{\mathrm{d}i(t)}{\mathrm{d}t}
+    = v_{c}(t) - v_{g}(t) - R_{f}\,i(t),
+  \label{eq:kvl}
+\end{equation}
+
+donde $i(t)$ es la corriente inyectada a la red y $L_{f}$, $R_{f}$ son
+los par\'{a}metros del filtro listados en la
+Tabla~\ref{tab:parametros_potencia}.
+
+Despejando la derivada, la ecuaci\'{o}n~\eqref{eq:kvl} adopta la forma
+de estado
+
+\begin{equation}
+  \frac{\mathrm{d}i(t)}{\mathrm{d}t}
+    = -\frac{R_{f}}{L_{f}}\,i(t)
+      + \frac{1}{L_{f}}\bigl(v_{c}(t) - v_{g}(t)\bigr).
+  \label{eq:estado_continuo}
+\end{equation}
+
+% ---- Discretisation --------------------------------------------
+\section{Discretizaci\'{o}n}
+\label{sec:discretizacion}
+
+Para un per\'{i}odo de muestreo $T_{s}$ suficientemente peque\~{n}o
+frente a la constante de tiempo $L_{f}/R_{f}$, la aproximaci\'{o}n de
+Euler hacia adelante
+
+\begin{equation}
+  \frac{\mathrm{d}i(t)}{\mathrm{d}t}
+    \approx \frac{i(k+1) - i(k)}{T_{s}}
+  \label{eq:euler}
+\end{equation}
+
+es suficiente. Sustituyendo~\eqref{eq:euler} en~\eqref{eq:estado_continuo}
+y despejando $i(k+1)$:
+
+\begin{align}
+  \frac{i(k+1) - i(k)}{T_{s}}
+    &= -\frac{R_{f}}{L_{f}}\,i(k)
+       + \frac{1}{L_{f}}\bigl(v_{c}(k) - v_{g}(k)\bigr),
+       \label{eq:paso1} \\[4pt]
+  i(k+1)
+    &= i(k)
+       - \frac{R_{f}T_{s}}{L_{f}}\,i(k)
+       + \frac{T_{s}}{L_{f}}\bigl(v_{c}(k) - v_{g}(k)\bigr),
+       \label{eq:paso2} \\[4pt]
+  i(k+1)
+    &= \underbrace{\left(1 - \frac{R_{f}T_{s}}{L_{f}}\right)}_{a}\,i(k)
+       + \underbrace{\frac{T_{s}}{L_{f}}}_{b}
+         \bigl(v_{c}(k) - v_{g}(k)\bigr).
+       \label{eq:modelo_discreto}
+\end{align}
+
+La ecuaci\'{o}n~\eqref{eq:modelo_discreto} es la utilizada por el
+predictor del controlador. Con los valores de la
+Tabla~\ref{tab:parametros_potencia} y
+$T_{s} = \SI{100}{\micro\second}$ resultan $a \approx 0{,}996$ y
+$b = \SI{0.02}{\per\ohm}$.
+
+% ---- Validity --------------------------------------------------
+\section{Validez de la Aproximaci\'{o}n}
+\label{sec:validez}
+
+La constante de tiempo del filtro es
+$\tau = L_{f}/R_{f} = \SI{25}{\milli\second}$, es decir, $250\,T_{s}$.
+El error de truncamiento de Euler hacia adelante es entonces de orden
+$\mathcal{O}(T_{s}/\tau) = \num{4e-3}$, despreciable frente a la
+tolerancia de los sensores de corriente del prototipo.
+
+\lipsum[4]

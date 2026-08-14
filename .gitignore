@@ -1,0 +1,51 @@
+# Auxiliares de LaTeX
+#
+# Todo esto lo regenera `latexmk -pdf main` y no debe versionarse: son
+# archivos derivados, cambian en cada compilacion y provocan conflictos
+# constantes. Si algo se ve raro, `latexmk -C` los borra todos.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.dvi
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*.bcf
+
+# Los PDF compilados SI se versionan, a proposito.
+#
+# main.pdf es la referencia contra la que se verifica el formato de las
+# plantillas .docx: sin el no hay con que comparar. docs/tutorial.pdf es
+# lo que lee el estudiante, y no todos van a compilarlo. Si en algun
+# momento se decide no versionarlos, descomente:
+# *.pdf
+
+# Los .docx de docx/ tambien se versionan: son el entregable para quien
+# escribe en Word. Se generan con `python3 tools/build_docx.py`.
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.*.swp
+.vscode/
+.idea/
+
+# Python (tools/)
+__pycache__/
+*.pyc

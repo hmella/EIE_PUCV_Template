@@ -1,0 +1,65 @@
+%%============================================================
+%% Chapter 1 — Introduction
+%%============================================================
+\chapter{Introducci\'on}
+\label{ch:introduccion}
+
+Los convertidores de potencia multinivel han experimentado un notable
+desarrollo en las \'{u}ltimas d\'{e}cadas, impulsados por la creciente
+demanda de sistemas de transmisi\'{o}n y distribuci\'{o}n el\'{e}ctrica
+de alta eficiencia \cite{Rodriguez2002}. Este cap\'{i}tulo presenta la
+motivaci\'{o}n del trabajo, los objetivos y la organizaci\'{o}n del
+documento.
+
+\lipsum[1]
+
+% ---- Motivation ------------------------------------------------
+\section{Motivaci\'on}
+\label{sec:motivacion}
+
+El control predictivo de modelo (MPC, del ingl\'{e}s \textit{Model
+Predictive Control}) se ha consolidado como una de las estrategias de
+control m\'{a}s prometedoras para convertidores multinivel gracias a su
+capacidad de manejar restricciones de forma expl\'{i}cita y optimizar
+simult\'{a}neamente m\'{u}ltiples objetivos de control \cite{Kouro2010}.
+
+\lipsum[2]
+
+% ---- Objectives ------------------------------------------------
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo General}
+
+Dise\~{n}ar e implementar un controlador predictivo de modelo (MPC)
+para un convertidor de potencia multinivel de cinco niveles en
+topolog\'{i}a de puentes en cascada (CHB), validado mediante simulaci\'{o}n
+y prototipo experimental.
+
+\subsection{Objetivos Espec\'ificos}
+
+\begin{enumerate}
+  \item Desarrollar el modelo matem\'{a}tico del convertidor CHB de cinco
+        niveles en espacio de estados en tiempo discreto.
+  \item Formular la funci\'{o}n de costo del controlador MPC con horizonte
+        de predicci\'{o}n variable.
+  \item Validar el dise\~{n}o mediante simulaci\'{o}n en \textsc{Matlab}/Simulink
+        frente a variaciones de carga del 50\,\%.
+  \item Implementar el controlador en una plataforma embebida (FPGA/DSP)
+        con tiempo de c\'{o}mputo inferior a \SI{10}{\micro\second}.
+\end{enumerate}
+
+% ---- Document structure ----------------------------------------
+\section{Organizaci\'on del Documento}
+\label{sec:organizacion}
+
+El presente documento se estructura como sigue:
+
+\begin{description}
+  \item[Cap\'{i}tulo~\ref{ch:background}] Presenta el marco te\'{o}rico
+    sobre convertidores de potencia multinivel y el estado del arte en
+    estrategias de control predictivo.
+  \item[Cap\'{i}tulo~\ref{ch:conclusiones}] Resume los principales
+    resultados, conclusiones del trabajo y propone l\'{i}neas de
+    investigaci\'{o}n futura.
+\end{description}

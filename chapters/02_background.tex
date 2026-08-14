@@ -1,0 +1,107 @@
+%%============================================================
+%% Chapter 2 — Theoretical Background
+%%============================================================
+\chapter{Marco Te\'orico}
+\label{ch:background}
+
+Este cap\'{i}tulo presenta los fundamentos matem\'{a}ticos y el estado
+del arte necesarios para comprender el dise\~{n}o del controlador
+propuesto.
+
+% ---- Multilevel converters ------------------------------------
+\section{Convertidores de Potencia Multinivel}
+\label{sec:convertidores}
+
+Un convertidor multinivel genera una se\~{n}al de salida escalonada
+aproximada a una sinusoide mediante la conmutaci\'{o}n de m\'{u}ltiples
+fuentes de tensi\'{o}n de corriente continua (CC). La topolog\'{i}a de
+puentes en cascada (CHB, \textit{Cascaded H-Bridge}) es la m\'{a}s
+adecuada para aplicaciones de media tensi\'{o}n por su modularidad y
+bajo contenido arm\'{o}nico \cite{Rodriguez2002}.
+
+\lipsum[4]
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\rule{0pt}{5cm}\rule{10cm}{0pt}}
+  \caption{Topolog\'{i}a del convertidor CHB de cinco niveles
+           conectado a la red el\'{e}ctrica.}
+  \label{fig:topologia_chb}
+\end{figure}
+
+La Figura~\ref{fig:topologia_chb} muestra el esquema del convertidor.
+Cada celda H est\'{a} compuesta por cuatro interruptores de potencia
+(\textit{IGBTs}) y una fuente de CC aislada de capacidad $V_{dc}$.
+
+% ---- MPC -------------------------------------------------------
+\section{Control Predictivo de Modelo}
+\label{sec:mpc}
+
+El MPC es una estrategia de control en lazo cerrado que minimiza una
+funci\'{o}n de costo~$J$ sujeta a restricciones sobre el estado y la
+entrada del sistema. En cada per\'{i}odo de muestreo se resuelve un
+problema de optimizaci\'{o}n en l\'{i}nea sobre un horizonte finito~$N$.
+
+\subsection{Modelo en Espacio de Estados}
+\label{subsec:modelo}
+
+El sistema se describe mediante el modelo en espacio de estados en
+tiempo discreto
+
+\begin{equation}
+  \mathbf{x}(k+1) = A\,\mathbf{x}(k) + B\,\mathbf{u}(k),
+  \label{eq:modelo_estado}
+\end{equation}
+
+donde $\mathbf{x}(k) \in \mathbb{R}^n$ es el vector de estado,
+$\mathbf{u}(k) \in \mathbb{R}^m$ es el vector de entrada de control,
+y $A \in \mathbb{R}^{n \times n}$, $B \in \mathbb{R}^{n \times m}$
+son las matrices del sistema.
+
+\subsection{Formulaci\'on del Problema de Optimizaci\'on}
+\label{subsec:optimizacion}
+
+La funci\'{o}n de costo cuadr\'{a}tica a minimizar en cada instante~$k$
+sobre el horizonte de predicci\'{o}n $N$ es
+
+\begin{equation}
+  J\bigl(\mathbf{x}(k),\,\mathbf{U}\bigr)
+  = \sum_{j=0}^{N-1}
+    \Bigl[
+      \mathbf{e}(k+j)^\top Q\,\mathbf{e}(k+j)
+      + \mathbf{u}(k+j)^\top R\,\mathbf{u}(k+j)
+    \Bigr],
+  \label{eq:costo}
+\end{equation}
+
+donde $\mathbf{e}(k) = \mathbf{x}^*(k) - \mathbf{x}(k)$ es el error
+de seguimiento respecto a la referencia $\mathbf{x}^*$, $Q \succeq 0$
+es la matriz de ponderaci\'{o}n del estado, y $R \succ 0$ es la
+matriz de ponderaci\'{o}n de la entrada.
+
+% ---- State of the art -----------------------------------------
+\section{Estado del Arte}
+\label{sec:estadoarte}
+
+\lipsum[5]
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaci\'{o}n de estrategias de control para convertidores
+           multinivel reportadas en la literatura.}
+  \label{tab:comparacion_control}
+  \begin{tabular}{@{}llcc@{}}
+    \toprule
+    Referencia         & Topolog\'{i}a    & Horizonte $N$ & THD (\%) \\
+    \midrule
+    \cite{Rodriguez2002} & NPC 3 niveles  & 1             & 4.2      \\
+    \cite{Kouro2010}     & CHB 5 niveles  & 2             & 2.8      \\
+    Propuesto            & CHB 5 niveles  & 5             & 1.9      \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:comparacion_control} resume los resultados reportados
+en la literatura. Se observa que un horizonte de predicci\'{o}n mayor
+reduce significativamente la distorsi\'{o}n arm\'{o}nica total (THD,
+\textit{Total Harmonic Distortion}).
