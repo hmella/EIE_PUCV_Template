@@ -194,7 +194,7 @@ de `build_docx.py` tenía anotado `\LARGE = 17.28pt`, que en realidad es
 
 | Comando | Puntos | Word (medios puntos) | Dónde se usa |
 |---|---|---|---|
-| `\small` | 10,95 | **11** | encabezado, pie, bloque de grado y firmas |
+| `\small` | 10,95 | **11** | encabezado, pie, bloque de grado y de aprobación |
 | `\normalsize` | 12 | 12 | cuerpo, subsección, fecha de portada |
 | `\large` | 14,4 | **14,5** | sección, universidad, autor |
 | `\Large` | 17,28 | **17,5** | título de la tesis |
@@ -216,7 +216,8 @@ glifo medida sobre el PDF da 18,55 pt para `\LARGE` y 22,26 pt para `\huge`, y
 Ambas centradas, sin color y sin reglas. La página de aprobación es la portada
 **sin el escudo**: mismo orden, mismas cadenas, mismos márgenes. No lleva título
 propio («Página de Aprobación») ni regla superior, y el profesor guía o director
-firma **primero**, en una ranura idéntica a la de los examinadores.
+va **primero**, en un bloque idéntico al de los examinadores. Tampoco lleva
+líneas de firma: ver «El bloque de cada persona» más abajo.
 
 ### Portada (§15)
 
@@ -231,7 +232,7 @@ firma **primero**, en una ranura idéntica a la de los examinadores.
 | Preámbulo del grado | 11 pt (`\small`) | — | 4 pt |
 | Nombre del grado / carrera | 11 pt (`\small`) | negrita | 16 pt |
 | Profesor guía o director | 11 pt (`\small`) | rótulo en negrita | — |
-| Comisión evaluadora | 11 pt (`\small`) | rótulo negrita; rol en cursiva | 2 pt |
+| Comisión evaluadora | 11 pt (`\small`) | rótulo negrita; «Nombre — Sigla» | 2 pt |
 | *(hueco que sustituye a `\vfill`)* | — | — | ver abajo |
 | Fecha | 12 pt (`\normalsize`) | — | — |
 
@@ -295,54 +296,73 @@ pone como espacio de párrafo.
 | título → autor | 46,26 | 26,79 | **19,5** (posterior) |
 | autor → preámbulo | 48,44 | 21,94 | **26,5** (posterior) |
 | preámbulo → grado | 16,71 | 16,83 | **0** |
-| grado → 1.ª firma | 83,19 | 18,32 | **64,9** (anterior) |
-| nombre → cargo | 16,81 | 16,92 | **0** |
-| cargo → firma siguiente | 74,58 | 18,23 | **56,4** (anterior) |
-| último cargo → fecha | 62,29 | 16,88 | **45,4** (anterior) |
+| grado → «Aprobada por:» | 48,00 | 16,90 | **31,1** (anterior) |
+| «Aprobada por:» → 1.er nombre | 42,28 | 13,60 | **28,7** (anterior) |
+| nombre → afiliación | 13,55 | 13,60 | **0** |
+| afiliación → afiliación / rol | 13,55 | 13,60 | **0** |
+| última línea → nombre siguiente | 43,59 | 13,60 | **30,0** (anterior) |
+| última línea → fecha | 93,51 | 16,90 | **62,0** (anterior, ajustado) |
 
 > **Ponga el espacio en un solo lado de cada unión.** Word **suma** el espacio
 > posterior de un párrafo con el anterior del siguiente; LibreOffice toma el
 > **mayor** de los dos. Si rellena ambos, la separación mide bien en uno y sale
 > más ancha en el otro. Con un lado en cero los dos coinciden.
 
-El hueco sobre la primera firma (64,9) es mayor que el de las siguientes (56,4)
-porque la clase también los distingue: `\vspace{1.6cm}` antes de la primera
-ranura contra `\pucv@sigskip` de 1,3 cm entre ranuras.
+Los 93,51 pt hasta la fecha **no son un valor puesto**: son lo que sobra
+después del `\vfill`. Word no tiene `\vfill`, así que los 62,0 están ajustados
+a mano para que la fecha caiga al pie de la página 2 y no más allá.
 
-| Parte de la ranura | Valor |
+### El bloque de cada persona
+
+No hay línea de firma, y eso es lo que define esta página. Antes se dejaba
+~1,3 cm en blanco sobre una raya por persona; las firmas se recogen en el
+formulario institucional aparte, así que la raya nombraba un acto que no
+ocurre en esta hoja y se llevaba el espacio vertical más caro de ella. Lo que
+la reemplazó es información: la **afiliación completa** de cada persona, en sus
+propias líneas bajo el nombre — el dato que la portada sólo puede abreviar.
+
+| Parte del bloque | Valor |
 |---|---|
-| Línea de firma | borde **superior** del párrafo del nombre, 0,4 pt |
-| Ancho de la línea | sangría de **2,466 cm** a cada lado (`0.68\linewidth`) |
-| Nombre | 11 pt, sin espacio posterior |
-| Cargo o filiación | 11 pt cursiva, sin espacio posterior |
+| Nombre | 11 pt, interlineado 13,6 pt, sin espacio posterior |
+| Afiliación | 11 pt, un párrafo por línea, sin espacio a ningún lado |
+| Rol | 11 pt cursiva, **sólo el director**; los integrantes no llevan |
 
-La línea es un **borde superior del párrafo del nombre**, no un párrafo vacío
-subrayado: un párrafo vacío ocupa un renglón completo con interlineado de 1,5 y
-cuatro de ellos empujan la fecha fuera de la página.
+El interlineado dentro del bloque es **13,6 pt, no los 16,9 del resto**. Es el
+`\small` sin `\onehalfspacing`, que es lo que hace `\pucv@blockspacing`
+(`\singlespacing`) en §14b: con el interlineado del cuerpo, nombre, escuela y
+universidad se leían como tres líneas sin relación entre sí. Comprimido, el
+bloque se lee como una unidad y los 30 pt entre bloques se leen como el
+límite entre personas.
+
+La página abre esa lista con **«Aprobada por:» / «Approved by:»** (§7,
+`\pucv@str@approvedby`), en negrita y centrado. Va sobre el **primer** bloque,
+no entre el director y la comisión: el director también aprueba, y por eso
+aparece en la misma lista. Es el único rótulo de la página — distinto del
+desaparecido `\pucv@str@sigpageheader`, que titulaba la *hoja* («Página de
+Aprobación») y la hacía leerse como un formulario administrativo. Éste rotula
+una lista.
 
 La página cierra con la fecha **sola**, sin «Valparaíso, Chile» delante: la
 ciudad ya aparece tres líneas más arriba, en el bloque de cabecera de esa misma
 página.
 
-#### Capacidad: director + 3 examinadores
+#### Capacidad: director + 3 integrantes
 
 Estos valores reproducen la página de referencia, pero **son los que LaTeX
-rinde ya estirados**. `\pucv@sigskip` es pegamento (`1.3cm plus 0.3fil minus
-0.55cm`): con pocos integrantes se estira, con muchos se comprime. Word no
-tiene nada equivalente y los 56,4 pt quedan fijos.
+rinde ya estirados**. `\pucv@sigskip` es pegamento (`0.55cm plus 0.25fil minus
+0.2cm`): con pocos integrantes se estira, con muchos se comprime. Word no
+tiene nada equivalente y los 30 pt quedan fijos.
 
-Consecuencia medida, con margen inferior de 24,5 mm:
+Medido con margen inferior de 24,5 mm: **cabe el director más 3 integrantes; a
+partir de 4 se desborda.** Es la misma capacidad que antes de quitar las
+rayas — los bloques crecieron de 2 líneas a 3 o 4, y las dos cosas se
+compensan.
 
-| Título | +2 exam. | +3 exam. | +4 exam. |
-|---|---|---|---|
-| 1 línea | cabe | cabe | **desborda** |
-| 2 líneas | cabe | cabe (fecha en 756,10; LaTeX 755,17) | **desborda** |
-
-LaTeX aguanta uno más en una columna, y a partir de 5 pasa a dos columnas
-(§14b) — algo que aquí no está implementado. Si su comisión tiene cuatro
-integrantes o más, reduzca el espacio **anterior** de los párrafos de firma de
-56,4 a unos 48 pt. El desborde es silencioso: la fecha se va sola a una página
-nueva y nada avisa.
+LaTeX aguanta bastante más: director + 5 en una columna, y desde 6 pasa solo a
+dos columnas (§14b), algo que aquí no está implementado. Si su comisión tiene
+cuatro integrantes o más, seleccione los párrafos de los nombres y baje
+**Párrafo → Espaciado → Anterior** de 30 a unos 18 pt. El desborde es
+silencioso: la fecha se va sola a una página nueva y nada avisa.
 
 ---
 
@@ -475,6 +495,15 @@ eso desactiva la partición silábica y marca todas las palabras como mal
 escritas. Se fija `es-CL` (o `en-US` en doctorado) en `docDefaults` y en
 `themeFontLang`, y el resumen en el otro idioma lleva su propio `w:lang` en los
 runs, igual que el `otherlanguage` de babel.
+
+**El idioma también fija el orden de las dos páginas de resumen**, igual que en
+LaTeX: primero el resumen escrito en el idioma del documento y después su
+traducción. En `pregrado.docx` y `magister.docx` (español) es *Resumen* y luego
+*Abstract*; en `doctorado.docx` (inglés) es *Abstract* y luego *Resumen*. En
+`build_docx.py` eso es `front_section()` emitiendo `str["abstract"]` antes que
+`str["abstract_other"]`, que es el par `pucvabstract` + `pucvabstracten` /
+`pucvresumen` de §17. Intercambiar esas dos llamadas es un defecto, no una
+opción de estilo.
 
 También se activa `autoHyphenation`. TeX parte palabras y Word no lo hace por
 omisión; sin esa opción el texto justificado en español queda con espacios

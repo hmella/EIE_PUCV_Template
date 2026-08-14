@@ -64,13 +64,22 @@ en cada archivo.
    separadas por barras. Borre las que no correspondan y deje sólo la suya;
    elimine también la línea roja de instrucción.
 3. **Rellene los campos entre corchetes** — `[Título de la Tesis]`,
-   `[Nombre del Autor]`, `[Mes] de [Año]`, etc.
+   `[Nombre del Autor]`, `[Mes] de [Año]`, etc. Ojo con los de las personas,
+   que son tres y van en sitios distintos: `[Nombre]` en las dos páginas,
+   `[Sigla]` sólo en la portada, y `[Escuela o Departamento]` +
+   `[Universidad]` sólo en la página de aprobación.
 4. **Use los estilos, no formato manual.** «Título 1» para capítulos, «Título
    2» y «Título 3» para secciones. El índice se construye a partir de ellos: si
    aplica negrita a mano en vez del estilo, esa entrada no aparecerá.
-5. **Borre lo que no use.** El glosario, los anexos y la segunda página de
-   resumen son opcionales; si su tesis no los lleva, elimine la sección
-   completa.
+5. **Borre lo que no use.** El glosario y los anexos son opcionales; si su
+   tesis no los lleva, elimine la sección completa. Las **dos** páginas de
+   resumen, en cambio, son obligatorias: toda tesis lleva el resumen en su
+   propio idioma y su traducción.
+6. **No cambie el orden de los dos resúmenes.** Primero va el resumen escrito
+   en el idioma de la tesis y después su traducción — en `pregrado.docx` y
+   `magister.docx` (español) eso es *Resumen* y luego *Abstract*; en
+   `doctorado.docx` (inglés) es *Abstract* y luego *Resumen*. Ya vienen en el
+   orden correcto.
 
 ## El documento es a una cara
 
@@ -96,11 +105,24 @@ descompensado en las páginas pares.
   1,1 in, igual que en LaTeX.
 - **Tipografía Latin Modern**, la misma de la versión LaTeX (ver arriba).
 - Portada y página de aprobación con la misma composición y los mismos textos.
-  La página de aprobación repite la portada sin el escudo, sin título propio y
-  sin regla superior, y **el profesor guía o director firma primero**, seguido
-  de la comisión.
+  La página de aprobación repite la portada sin el escudo y sin título propio,
+  encabeza la lista con **«Aprobada por:»** y nombra a quienes aprueban la
+  tesis: primero el profesor guía o director, después la comisión, todos en
+  bloques idénticos.
+- En la portada cada persona ocupa **una línea**, con la sigla de su
+  institución: `[Nombre] — [Sigla]`. En la página de aprobación cada persona
+  ocupa un **bloque centrado** con su nombre, su institución escrita entera en
+  las líneas siguientes y —sólo el director— el rótulo de su rol.
+- **La página de aprobación no lleva líneas para firmar.** Las firmas se
+  recogen en el formulario institucional aparte, no en esta hoja.
 - Preliminares en el mismo orden: dedicatoria, agradecimientos, glosario,
-  resumen, resumen en el otro idioma, índices.
+  resumen en el idioma del documento, resumen en el otro idioma, índices.
+  **El orden de las dos páginas de resumen depende del idioma del documento**
+  y ya viene resuelto en cada archivo: `pregrado.docx` y `magister.docx` están
+  en español y llevan **Resumen primero y Abstract después**; `doctorado.docx`
+  está en inglés y lleva **Abstract primero y Resumen después**. Si reordena
+  esas dos páginas a mano, queda mal: primero va siempre el resumen escrito en
+  el idioma de la tesis.
 - Encabezado con el título del capítulo mediante campo `STYLEREF` (equivalente
   a `\leftmark`), precedido de «Capítulo» o «Apéndice» según corresponda, y pie
   con número de página centrado.
@@ -138,11 +160,11 @@ Son inevitables; el `.docx` es una réplica funcional, no una copia exacta.
   integrantes a la comisión, revise que la fecha no se vaya a la página
   siguiente.
 
-  La página de firmas admite al director más tres integrantes. Con cuatro o más
-  se desborda sin dar ningún aviso, y la fecha pasa a una hoja nueva. Si su
-  comisión es mayor, seleccione los párrafos de las firmas y baje **Párrafo →
-  Espaciado → Anterior** de 56,4 a unos 48 pt. En LaTeX no hace falta, porque
-  ahí ese espacio se comprime solo.
+  La página de aprobación admite al director más tres integrantes. Con cuatro o
+  más se desborda sin dar ningún aviso, y la fecha pasa a una hoja nueva. Si su
+  comisión es mayor, seleccione los párrafos de los nombres y baje **Párrafo →
+  Espaciado → Anterior** de 30 a unos 18 pt. En LaTeX no hace falta, porque ahí
+  ese espacio se comprime solo.
 
 - **Numeración de capítulos y secciones.** Va escrita literalmente (`1`, `1.1`,
   `1.1.1`, `A.1`). Si inserta o reordena capítulos debe renumerarlos, o

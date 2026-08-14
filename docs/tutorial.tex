@@ -8,7 +8,7 @@
 %%
 %%  Está escrito con la misma clase que vas a usar, así que el
 %%  PDF que produce es también una demostración: la portada, la
-%%  página de firmas, el glosario y los índices que ves aquí son
+%%  página de aprobación, el glosario y los índices que ves aquí son
 %%  exactamente los que tendrá tu tesis.
 %%
 %%  Puedes borrar este archivo cuando ya no lo necesites.
@@ -54,13 +54,19 @@
 
 \author{Escuela de Ingenier\'{i}a El\'{e}ctrica}
 
-\advisor{Nombre del Profesor Gu\'{i}a o Director}
+\advisor{Nombre del Profesor Gu\'{i}a o Director}{PUCV}
+        {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+         Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 \degreeyear{2026}
 \degreemonth{3}
 
-\addexaminator{Nombre del Primer Integrante}{Miembro Interno, PUCV}
-\addexaminator{Nombre del Segundo Integrante}{Miembro Externo}
+\addexaminator{Nombre del Primer Integrante}{PUCV}
+              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+\addexaminator{Nombre del Segundo Integrante}{USM}
+              {Departamento de Electr\'{o}nica \\
+               Universidad T\'{e}cnica Federico Santa Mar\'{i}a}
 
 \bibliographystyle{ieeetr}
 
@@ -153,7 +159,7 @@
 %%============================================================
 
 Esta plantilla produce un documento con el formato institucional de la
-Escuela de Ingenier\'{i}a El\'{e}ctrica: portada, p\'{a}gina de firmas,
+Escuela de Ingenier\'{i}a El\'{e}ctrica: portada, p\'{a}gina de aprobaci\'{o}n,
 m\'{a}rgenes para empaste, encabezados e \'{i}ndices. T\'{u} te ocupas del
 contenido; el formato ya est\'{a} resuelto.
 
@@ -337,7 +343,10 @@ tiene sentido declararlo.
 
 Que tu tesis est\'{e} en ingl\'{e}s no te libra del resumen en espa\~{n}ol:
 para eso existe el entorno \texttt{pucvresumen}, que vemos en la
-secci\'{o}n~\ref{sec:resumenes}.
+secci\'{o}n~\ref{sec:resumenes}. Ah\'{i} ver\'{a}s tambi\'{e}n que el idioma
+del documento no s\'{o}lo decide \emph{qu\'{e}} par de res\'{u}menes usar,
+sino \emph{en qu\'{e} orden} van: primero el del idioma del documento y
+despu\'{e}s la traducci\'{o}n.
 
 \section{Qu\'{e} pasa si te equivocas}
 \label{sec:errores_opciones}
@@ -377,7 +386,7 @@ armada sin que te enteres hasta el d\'{i}a de la impresi\'{o}n.
 \label{ch:portada}
 %%============================================================
 
-Todo lo que aparece en la portada y en la p\'{a}gina de firmas se define en
+Todo lo que aparece en la portada y en la p\'{a}gina de aprobaci\'{o}n se define en
 el \textbf{pre\'{a}mbulo}: la zona de \archivo{main.tex} que va antes de
 \cmd{begin\{document\}}. No dentro del documento.
 
@@ -387,7 +396,9 @@ el \textbf{pre\'{a}mbulo}: la zona de \archivo{main.tex} que va antes de
 \begin{codigo}
 \title{Titulo completo de la tesis}
 \author{Tu Nombre Completo}
-\advisor{Dr. Nombre del Profesor}
+\advisor{Dr. Nombre del Profesor}{PUCV}
+        {Escuela de Ingenieria Electrica \\
+         Pontificia Universidad Catolica de Valparaiso}
 \degreeyear{2026}
 \end{codigo}
 
@@ -398,6 +409,44 @@ Si tu t\'{i}tulo es largo y quieres controlar d\'{o}nde se corta, usa
 \title{Diseno de un Controlador Predictivo\\
        para Convertidores Multinivel}
 \end{codigo}
+
+\subsection{Los tres argumentos de advisor}
+\label{subsec:advisor_args}
+
+\cmd{advisor} no lleva s\'{o}lo el nombre. Lleva tres cosas, y cada una
+aparece en un lugar distinto:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Qu\'{e} argumento va en qu\'{e} p\'{a}gina.}
+  \label{tab:advisor_args}
+  \begin{tabular}{cll}
+    \toprule
+    \textbf{\#} & \textbf{Qu\'{e} es} & \textbf{D\'{o}nde sale} \\
+    \midrule
+    1 & Nombre               & Portada y p\'{a}gina de aprobaci\'{o}n \\
+    2 & Abreviaci\'{o}n      & S\'{o}lo la portada, tras un gui\'{o}n \\
+    3 & Afiliaci\'{o}n completa & S\'{o}lo la p\'{a}gina de aprobaci\'{o}n \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La raz\'{o}n del desdoblamiento es el espacio. En la portada cada persona
+ocupa \textbf{una l\'{i}nea}, as\'{i} que s\'{o}lo cabe la sigla y el
+resultado se lee ``Director de Tesis: Nombre~--- PUCV''. En la
+p\'{a}gina de aprobaci\'{o}n cada persona tiene un \textbf{bloque propio},
+y ah\'{i} la instituci\'{o}n se escribe entera, en sus propias l\'{i}neas
+bajo el nombre. El \cmd{\textbackslash} del tercer argumento es el que
+separa escuela de universidad.
+
+Si te da lo mismo, puedes repetir el mismo texto en los argumentos 2 y 3.
+Y si dejas alguno \textbf{vac\'{i}o} (\texttt{\{\}}), esa parte no se
+imprime: no queda un gui\'{o}n suelto ni una l\'{i}nea en blanco.
+
+En pregrado el tercer argumento se escribe igual aunque no se use --- la
+memoria de pregrado no lleva p\'{a}gina de aprobaci\'{o}n. Es a
+prop\'{o}sito: un comando que cambiara de forma seg\'{u}n el grado
+ser\'{i}a mucho peor que un argumento de m\'{a}s.
 
 \subsection{advisor cambia de r\'{o}tulo solo}
 \label{subsec:advisor}
@@ -438,21 +487,35 @@ documento, as\'{i} que sigue correcto si m\'{a}s adelante cambias
 \section{Comisi\'{o}n evaluadora}
 \label{sec:comision}
 
-En mag\'{i}ster y doctorado, una l\'{i}nea por integrante. El primer
-argumento es el nombre y el segundo su rol o filiaci\'{o}n:
+En mag\'{i}ster y doctorado, un \cmd{addexaminator} por integrante. Toma los
+\textbf{mismos tres argumentos} que \cmd{advisor}
+(secci\'{o}n~\ref{subsec:advisor_args}): nombre, abreviaci\'{o}n y
+afiliaci\'{o}n completa.
 
 \begin{codigo}
-\addexaminator{Prof. Nombre Uno, Ph.D.}{Miembro Interno, PUCV}
-\addexaminator{Prof. Nombre Dos, Ph.D.}{Miembro Externo, USM}
+\addexaminator{Prof. Nombre Uno, Ph.D.}{PUCV}
+              {Escuela de Ingenieria Electrica \\
+               Pontificia Universidad Catolica de Valparaiso}
+\addexaminator{Prof. Nombre Dos, Ph.D.}{USM}
+              {Departamento de Electronica \\
+               Universidad Tecnica Federico Santa Maria}
 \end{codigo}
 
-Aparecen en la portada y en la p\'{a}gina de firmas, en el mismo orden en que
-las escribas. La portada de esta gu\'{i}a los muestra funcionando.
+Aparecen en la portada y en la p\'{a}gina de aprobaci\'{o}n, en el mismo
+orden en que las escribas. La portada de esta gu\'{i}a los muestra
+funcionando.
 
-En pregrado no se usa: ah\'{i} va el correferente, que es opcional.
+\textbf{No se declara si el integrante es interno o externo.} Esa
+distinci\'{o}n no va en la portada: la instituci\'{o}n de cada uno ya lo
+dice, y por eso el segundo integrante del ejemplo es de otra universidad.
+
+En pregrado no se usa: ah\'{i} va el correferente, que es opcional y toma
+tambi\'{e}n los mismos tres argumentos.
 
 \begin{codigo}
-\correferente{Dra. Ana Maria Torres, Ph.D.}
+\correferente{Dra. Ana Maria Torres, Ph.D.}{PUCV}
+             {Escuela de Ingenieria Electrica \\
+              Pontificia Universidad Catolica de Valparaiso}
 \end{codigo}
 
 Si no lo defines, esa l\'{i}nea simplemente no aparece.
@@ -466,9 +529,11 @@ porque el desborde \textbf{no genera ninguna advertencia}:
 \begin{itemize}
   \item \textbf{Portada:} hasta 8 integrantes (7 si tu t\'{i}tulo ocupa tres
         l\'{i}neas).
-  \item \textbf{P\'{a}gina de firmas:} 16 o m\'{a}s. Sobre 4 integrantes pasa
-        sola a dos columnas, y el profesor gu\'{i}a conserva su franja
-        completa arriba.
+  \item \textbf{P\'{a}gina de aprobaci\'{o}n:} 10 o m\'{a}s. Hasta 5
+        integrantes va en una columna; sobre eso pasa sola a dos, y el
+        profesor gu\'{i}a o director conserva su bloque completo arriba.
+        En dos columnas la afiliaci\'{o}n completa puede partirse en dos
+        l\'{i}neas: es el precio de que quepan m\'{a}s.
 \end{itemize}
 
 Si te pasas del l\'{i}mite de la portada, el s\'{i}ntoma es que la fecha del
@@ -494,8 +559,8 @@ romanos (i, ii, iii\ldots) y viven entre \cmd{frontmatter} y
 
 \begin{pucvacknowledgements} ... \end{pucvacknowledgements}
 \begin{pucvabbreviations}    ... \end{pucvabbreviations}
-\begin{pucvabstract}         ... \end{pucvabstract}
-\begin{pucvresumen}          ... \end{pucvresumen}
+\begin{pucvabstract}         ... \end{pucvabstract}   % 1: idioma del documento
+\begin{pucvresumen}          ... \end{pucvresumen}    % 2: la traduccion
 
 \tableofcontents
 \listoffigures
@@ -507,32 +572,51 @@ romanos (i, ii, iii\ldots) y viven entre \cmd{frontmatter} y
 De todas ellas, s\'{o}lo la portada es obligatoria. Las dem\'{a}s se borran
 sin consecuencias si tu tesis no las lleva.
 
-\section{Portada y p\'{a}gina de firmas}
+\section{Portada y p\'{a}gina de aprobaci\'{o}n}
 \label{sec:portada_firmas}
 
 \cmd{maketitlepage} arma la portada con los datos del
-Cap\'{i}tulo~\ref{ch:portada}. \cmd{makesignaturepage} arma la p\'{a}gina de
-firmas, que repite la composici\'{o}n de la portada sin el escudo y agrega
-una l\'{i}nea de firma por cada persona que debe aprobar: el profesor gu\'{i}a
-o director \textbf{y} cada integrante de la comisi\'{o}n.
+Cap\'{i}tulo~\ref{ch:portada}. \cmd{makesignaturepage} arma la segunda
+p\'{a}gina, que repite la composici\'{o}n de la portada sin el escudo y
+nombra a quienes aprueban la tesis: el profesor gu\'{i}a o director
+\textbf{y} cada integrante de la comisi\'{o}n.
 
-La p\'{a}gina de firmas s\'{o}lo existe en mag\'{i}ster y doctorado. En
+Cada persona ocupa un bloque centrado de l\'{i}neas propias: su nombre, su
+afiliaci\'{o}n completa --- el tercer argumento de
+\cmd{advisor} y \cmd{addexaminator}, secci\'{o}n~\ref{subsec:advisor_args}
+--- y, s\'{o}lo en el caso del director, el r\'{o}tulo de su rol:
+
+\begin{codigo}
+        Dr. Nombre del Profesor
+    Escuela de Ingenieria Electrica
+Pontificia Universidad Catolica de Valparaiso
+        Director de Tesis
+\end{codigo}
+
+\textbf{No lleva l\'{i}neas para firmar.} Las firmas se recogen en el
+formulario institucional aparte, no en esta hoja, as\'{i} que una raya
+debajo de cada nombre no serv\'{i}a de nada y se llevaba el espacio
+vertical que hoy ocupa la afiliaci\'{o}n. Los integrantes de la
+comisi\'{o}n cierran con su afiliaci\'{o}n y nada m\'{a}s.
+
+Esta p\'{a}gina s\'{o}lo existe en mag\'{i}ster y doctorado. En
 pregrado la clase la omite sola y deja un aviso en el \texttt{.log}, as\'{i}
 que puedes dejar la l\'{i}nea escrita sin romper nada.
 
-\section{Resumen y Abstract: cu\'{a}l va con cu\'{a}l}
+\section{Resumen y Abstract: cu\'{a}l va con cu\'{a}l, y en qu\'{e} orden}
 \label{sec:resumenes}
 
-Hay tres entornos y se usan \textbf{de a pares}. Cu\'{a}l te toca depende del
-idioma de tu tesis:
+Hay tres entornos y se usan \textbf{de a pares}. Cu\'{a}l te toca, y en
+qu\'{e} orden va cada uno, depende del idioma de tu tesis:
 
 \begin{table}[htbp]
   \centering
-  \caption{Qu\'{e} par de res\'{u}menes usar seg\'{u}n el idioma.}
+  \caption{Qu\'{e} par de res\'{u}menes usar seg\'{u}n el idioma, y en
+           qu\'{e} orden escribirlos.}
   \label{tab:resumenes}
   \begin{tabular}{lll}
     \toprule
-    \textbf{Tu tesis est\'{a} en} & \textbf{Usa} & \textbf{Y adem\'{a}s} \\
+    \textbf{Tu tesis est\'{a} en} & \textbf{Primero} & \textbf{Despu\'{e}s} \\
     \midrule
     Espa\~{n}ol & \texttt{pucvabstract} $\to$ Resumen  & \texttt{pucvabstracten} $\to$ Abstract \\
     Ingl\'{e}s  & \texttt{pucvabstract} $\to$ Abstract & \texttt{pucvresumen} $\to$ Resumen \\
@@ -542,6 +626,32 @@ idioma de tu tesis:
 
 La regla en una frase: \texttt{pucvabstract} es siempre el resumen \emph{en
 el idioma de tu tesis}, y el otro entorno es la traducci\'{o}n obligatoria.
+
+\subsection{El orden depende del idioma del documento}
+\label{sec:orden_resumenes}
+
+\textbf{Primero va el resumen en el idioma del documento y despu\'{e}s su
+traducci\'{o}n.} Nunca al rev\'{e}s:
+
+\begin{itemize}
+  \item Tesis en \textbf{espa\~{n}ol} (pregrado, y mag\'{i}ster en
+        espa\~{n}ol): \textbf{Resumen} primero, \textbf{Abstract}
+        despu\'{e}s.
+  \item Tesis en \textbf{ingl\'{e}s} (doctorado, y mag\'{i}ster en
+        ingl\'{e}s): \textbf{Abstract} primero, \textbf{Resumen}
+        despu\'{e}s.
+\end{itemize}
+
+Como \texttt{pucvabstract} es siempre el del idioma del documento, la regla
+se cumple sola si lo escribes primero y la traducci\'{o}n despu\'{e}s. Ojo
+con esto: \textbf{la clase no ordena nada por ti}. Imprime los entornos en
+el orden en que aparezcan en \archivo{main.tex}, as\'{i} que el orden lo
+decides t\'{u} al escribirlos, y un par correcto en el orden equivocado
+compila igual de bien.
+
+Este mismo tutorial es el ejemplo: est\'{a} escrito en espa\~{n}ol, y si
+vuelves a sus p\'{a}ginas preliminares ver\'{a}s el Resumen antes que el
+Abstract.
 
 Los dos entornos de traducci\'{o}n nunca traducen su propio t\'{i}tulo:
 \texttt{pucvresumen} siempre se titula ``Resumen'' y
@@ -983,11 +1093,11 @@ Todo lo de esta gu\'{i}a, en dos p\'{a}ginas.
     \midrule
     \cmd{title\{\}}       & s\'{i} & Usa \cmd{\textbackslash} para cortar l\'{i}nea \\
     \cmd{author\{\}}      & s\'{i} & \\
-    \cmd{advisor\{\}}     & s\'{i} & El r\'{o}tulo cambia seg\'{u}n el grado \\
+    \cmd{advisor\{\}\{\}\{\}} & s\'{i} & Nombre, abreviaci\'{o}n, afiliaci\'{o}n completa; el r\'{o}tulo cambia seg\'{u}n el grado \\
     \cmd{degreeyear\{\}}  & s\'{i} & \\
     \cmd{degreemonth\{\}} & no     & N\'{u}mero 1--12 o texto libre \\
-    \cmd{correferente\{\}}& no     & S\'{o}lo pregrado \\
-    \cmd{addexaminator\{\}\{\}} & no & S\'{o}lo postgrado; repetible \\
+    \cmd{correferente\{\}\{\}\{\}}& no & S\'{o}lo pregrado; mismos tres argumentos \\
+    \cmd{addexaminator\{\}\{\}\{\}} & no & S\'{o}lo postgrado; mismos tres argumentos; repetible \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1004,13 +1114,13 @@ Todo lo de esta gu\'{i}a, en dos p\'{a}ginas.
     \textbf{Comando o entorno} & \textbf{T\'{i}tulo que imprime} \\
     \midrule
     \cmd{maketitlepage}        & portada \\
-    \cmd{makesignaturepage}    & p\'{a}gina de firmas (postgrado) \\
+    \cmd{makesignaturepage}    & p\'{a}gina de aprobaci\'{o}n (postgrado) \\
     \cmd{makededicationpage\{\}} & dedicatoria, sin t\'{i}tulo \\
     \texttt{pucvacknowledgements} & Agradecimientos / Acknowledgements \\
     \texttt{pucvabbreviations}    & Glosario / Glossary \\
-    \texttt{pucvabstract}         & Resumen o Abstract, seg\'{u}n el idioma \\
-    \texttt{pucvabstracten}       & Abstract, siempre \\
-    \texttt{pucvresumen}          & Resumen, siempre \\
+    \texttt{pucvabstract}         & Resumen o Abstract seg\'{u}n el idioma; va primero \\
+    \texttt{pucvabstracten}       & Abstract, siempre; va despu\'{e}s (tesis en espa\~{n}ol) \\
+    \texttt{pucvresumen}          & Resumen, siempre; va despu\'{e}s (tesis en ingl\'{e}s) \\
     \bottomrule
   \end{tabular}
 \end{table}

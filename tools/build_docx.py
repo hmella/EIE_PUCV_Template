@@ -11,6 +11,13 @@ pregrado is Spanish and covers all five carreras in one file, magister
 is Spanish (its bilingual option is a LaTeX-only nicety), doctorado is
 English-only and therefore carries the Spanish "Resumen" as well.
 
+The two summary pages are ORDERED BY THE DOCUMENT LANGUAGE: the summary
+written in the document's own language comes first and its translation
+second -- Resumen then Abstract in pregrado/magister, Abstract then
+Resumen in doctorado. That is why front_section() emits str["abstract"]
+before str["abstract_other"] and never the other way round; see
+`main.tex` and README.md, which state the same rule for the LaTeX side.
+
 This file is the source of truth — the .docx are build artifacts, and
 editing one by hand is lost on the next run.
 
@@ -76,8 +83,16 @@ TITLE_BOT = Mm(24.50)
 # a red note, magister's preamble and degree name each wrap to two lines).
 # Tuned so the date lands on the class's own 751.33pt with the shipped
 # placeholders. A student who gives the title a second line moves it, which
-# is inherent to a static .docx; LEEME.md says to check it.
-DATE_GAP = {"pregrado": 186.8, "magister": 146.5, "doctorado": 146.5}
+# is inherent to a static .docx; the docx README says to check it.
+#
+# MAGISTER WAS OVERFLOWING AT 146.5, and had been for some time: its date
+# spilled onto a page of its own, which is why the file measured 17 pages
+# instead of 16. Nothing warns about it -- soffice renders the extra page
+# without complaint -- so it only ever shows up by checking WHICH page the
+# date lands on. Re-measured 2026-08-14: 112 puts it at 751.5pt, level with
+# the other two. Its budget is the tightest of the three because both its
+# Spanish preamble and its degree name wrap to two lines.
+DATE_GAP = {"pregrado": 186.8, "magister": 112.0, "doctorado": 146.5}
 
 # The Spanish postgrado preamble is a deliberate one-liner with no slack:
 # the class comment in section 7 records 437.3pt of text in a 436.5pt
@@ -147,10 +162,12 @@ RULE_PT = 0.4               # \headrulewidth, section 11
 #   title -> author                 46.26     26.79         19.5
 #   author -> preamble              48.44     21.94         26.5
 #   preamble -> degree              16.71     16.83          0
-#   degree -> first signature       83.19     18.32         64.9
-#   name -> role                    16.81     16.92          0
-#   role -> next signature          74.58     18.23         56.4
-#   last role -> date               62.29     16.88         45.4
+#   degree -> "Approved by:"        48.00     16.90         31.1
+#   "Approved by:" -> first name    42.28     13.60         28.7
+#   name -> affiliation line        13.55     13.60          0
+#   affiliation -> role / next line 13.55     13.60          0
+#   last line -> next block's name  43.59     13.60         30.0
+#   last line -> date               93.51     16.90         (see below)
 #
 # Every junction sets space on ONE side only. Word adds space_after to
 # space_before, while LibreOffice uses the larger of the two, so setting
@@ -161,13 +178,21 @@ APPR_GAP_CITY = 1.9
 APPR_GAP_TITLE = 41.4
 APPR_GAP_AUTHOR = 19.5
 APPR_GAP_PREAMBLE = 26.5
-# The class opens more room above the first slot (\vspace{1.6cm}) than
-# between slots (\pucv@sigskip, 1.3cm), so the two differ here as well.
-FIRST_SLOT_GAP = 64.9       # signing space above the advisor's rule
-SLOT_GAP = 56.4             # signing space above every later rule
-APPR_DATE_GAP = 45.4
-# (154.12mm text block - 0.68*154.12mm) / 2, matching \pucv@sigrulefrac.
-RULE_INDENT = Mm(24.66)
+APPROVEDBY_GAP = 31.1       # above the "Aprobada por:" / "Approved by:" line
+# The class opens more room above the first block (\vspace{0.5cm} after
+# the heading) than it leaves between blocks (\pucv@sigskip, 0.55cm),
+# once each one's own line box is subtracted -- so the two differ here.
+FIRST_BLOCK_GAP = 28.7      # above the advisor's name
+BLOCK_GAP = 30.0            # above every later name
+# The LaTeX gap to the date is 93.51pt, but that is \vfill doing its work:
+# it is whatever is left over, not a set value. Word has no \vfill, so this
+# is tuned to put the date at the foot of page 2 and no further -- measured
+# on the converted PDF, not derived. Magister is the binding case (see the
+# note on its two-line preamble); lower this first if the page overflows.
+APPR_DATE_GAP = 62.0
+# No RULE_INDENT any more: it sized the signature rules, and section 16
+# has none. Removed rather than left as a dead constant, per the class's
+# own convention.
 
 # Body 12pt; headings follow the class's LaTeX size commands at that base.
 # The values come from size12.clo and are NOT interchangeable:
@@ -239,6 +264,11 @@ LEAD_H1 = 31.0              # \LARGE      baselineskip 25pt
 LEAD_H2 = 22.3              # \large      baselineskip 18pt
 LEAD_H3 = 18.0              # \normalsize baselineskip 14.5pt
 LEAD_SMALL = 16.9           # \small      baselineskip 13.6pt
+# The same \small WITHOUT \onehalfspacing -- the natural baselineskip.
+# Used inside an approval-page block, where the class switches to
+# \singlespacing (\pucv@blockspacing, §14b) so that name, school and
+# university read as one unit instead of three unrelated lines.
+LEAD_SMALL_TIGHT = 13.6
 LEAD_TITLE = 27.3           # \Large      baselineskip 22pt
 
 #: Leading to use for a run of a given size, same derivation as above.
@@ -274,10 +304,14 @@ ES = {
     "advisor_post": "Director de Tesis",
     "correferente": "Correferente",
     "committee": "Comisión Evaluadora",
+    # Heads the whole approving group on the approval page, advisor
+    # included. Feminine: it agrees with "tesis"/"memoria", both of
+    # which are feminine, so it is right for all three degrees. §7.
+    "approvedby": "Aprobada por",
     "ack": "Agradecimientos",
     "glossary": "Glosario",
-    "abstract": "Resumen",
-    "abstract_other": "Abstract",     # pucvabstracten
+    "abstract": "Resumen",            # pucvabstract -- goes FIRST
+    "abstract_other": "Abstract",     # pucvabstracten -- goes SECOND
     "toc": "Índice de Contenidos",
     "lof": "Índice de Figuras",
     "lot": "Índice de Tablas",
@@ -299,10 +333,11 @@ EN = {
     "advisor_post": "Thesis Advisor",
     "correferente": "Co-referee",
     "committee": "Examining Committee",
+    "approvedby": "Approved by",
     "ack": "Acknowledgements",
     "glossary": "Glossary",
-    "abstract": "Abstract",
-    "abstract_other": "Resumen",      # pucvresumen — always Spanish
+    "abstract": "Abstract",           # pucvabstract -- goes FIRST
+    "abstract_other": "Resumen",      # pucvresumen, always Spanish -- goes SECOND
     "toc": "Contents",
     "lof": "List of Figures",
     "lot": "List of Tables",
@@ -840,11 +875,16 @@ def supervision_block(doc, cfg, align):
         set_run_font(p.add_run(value), FONT, size=SZ_SMALL)
         return p
 
-    labelled(cfg["advisor_label"], cfg["ph_name"])
+    # "Name — ABBREV" for everyone on this page, supervisor included:
+    # \pucv@nameshort in §14b. The SHORT affiliation is what keeps each
+    # entry to one line; the full one belongs to the approval page.
+    who = f'{cfg["ph_name"]} — {cfg["ph_short"]}'
+
+    labelled(cfg["advisor_label"], who)
 
     if cfg["degree"] == "pregrado":
         # Pregrado: profesor guía + correferente, no committee.
-        labelled(t["correferente"], cfg["ph_name"])
+        labelled(t["correferente"], who)
     else:
         para(doc, f"{t['committee']}:", align=align, size=SZ_SMALL, bold=True,
              space_before=8, space_after=4)
@@ -858,9 +898,18 @@ def approval_page(doc, cfg):
     \\makesignaturepage — section 16 of the .cls. Magister/doctorado only.
 
     Composed as an echo of the title page: same centred stack, same
-    strings, same margins, only the logo dropped. Deliberately NO
-    heading and NO rule — the class removed both — and the advisor
-    signs first, through the same slot as every examiner.
+    strings, same margins, only the logo dropped. Deliberately NO sheet
+    title and NO rule under one — the class removed both — and the
+    advisor comes first, through the same block as every examiner.
+
+    NO SIGNATURE RULES either. They went with §16: the signatures are
+    collected on a separate institutional form, so a rule per person
+    named a ceremony that does not happen on this sheet while costing
+    the most vertical space on it. What replaced them is information —
+    each person's FULL affiliation on its own lines under the name.
+
+    The one heading here is "Aprobada por:" / "Approved by:", which
+    labels the list rather than the sheet, and covers the advisor too.
     """
     t = cfg["str"]
 
@@ -888,32 +937,35 @@ def approval_page(doc, cfg):
     para(doc, cfg["degree_line"], align=CENTER, size=SZ_SMALL, bold=True,
          space_after=0)
 
-    # Advisor first, then the committee — identical slots, which is the
-    # point: the supervisor is not a special case.
+    # Heads the whole approving group, advisor included — it sits above
+    # the first block, not between the advisor and the committee. §16.
+    para(doc, f'{t["approvedby"]}:', align=CENTER, size=SZ_SMALL,
+         bold=True, space_before=APPROVEDBY_GAP, space_after=0)
+
+    # Advisor first, then the committee — identical blocks, which is the
+    # point: the supervisor is not a special case. Only its ROLE line
+    # differs; committee members carry none, so their tuple ends in None.
     #
-    # SLOT_GAP is the signing space. It is the knob if this page
-    # overflows: four slots plus the header stack is what has to fit,
-    # and Word cannot shrink it the way the class's glue does.
-    slots = [(cfg["ph_name"], cfg["advisor_label"])] + \
-            [(cfg["ph_name"], cfg["ph_role"]) for _ in range(3)]
-    for i, (name, role) in enumerate(slots):
-        # The rule is a TOP border on the name, not an empty paragraph
-        # carrying a bottom border: an empty paragraph still occupies a
-        # full 1.5-spaced line, and four of them pushed the closing date
-        # off the page. The signing space is this paragraph's
-        # space_before, which is what the rule floats on.
-        p = para(doc, name, align=CENTER, size=SZ_SMALL,
-                 space_before=FIRST_SLOT_GAP if i == 0 else SLOT_GAP,
-                 space_after=0)
-        # A Word paragraph border spans the whole paragraph, so the rule
-        # is narrowed with symmetric indents to land near the class's
-        # 0.68\linewidth instead of running margin to margin.
-        p.paragraph_format.left_indent = RULE_INDENT
-        p.paragraph_format.right_indent = RULE_INDENT
-        add_border(p, "top", RULE_PT)
-        # 0 after, again: the next slot's space_before owns that gap.
-        para(doc, role, align=CENTER, size=SZ_SMALL, italic=True,
+    # BLOCK_GAP is the separation between people. It is the knob if this
+    # page overflows: four blocks plus the header stack is what has to
+    # fit, and Word cannot shrink it the way the class's glue does.
+    blocks = [(cfg["ph_name"], cfg["advisor_label"])] + \
+             [(cfg["ph_name"], None) for _ in range(3)]
+    for i, (name, role) in enumerate(blocks):
+        para(doc, name, align=CENTER, size=SZ_SMALL, lead=LEAD_SMALL_TIGHT,
+             space_before=FIRST_BLOCK_GAP if i == 0 else BLOCK_GAP,
              space_after=0)
+        # The full affiliation, one paragraph per line — the Word form of
+        # the \\ a student writes in the third argument. Zero space on
+        # both sides so the block reads as one unit; the class gets the
+        # same effect with \singlespacing inside \pucv@memberblock.
+        for line in cfg["ph_affil"]:
+            para(doc, line, align=CENTER, size=SZ_SMALL,
+                 lead=LEAD_SMALL_TIGHT, space_before=0, space_after=0)
+        # 0 after: the next block's space_before owns that gap.
+        if role is not None:
+            para(doc, role, align=CENTER, size=SZ_SMALL, italic=True,
+                 lead=LEAD_SMALL_TIGHT, space_after=0)
 
     # Date alone, no "Valparaíso, Chile": the location already appears in
     # this page's own header block. Matches section 16 of the .cls.
@@ -982,6 +1034,13 @@ def front_section(doc, cfg):
 
     Order mirrors main.tex exactly: dedication, acknowledgements,
     glossary, abstract, other-language summary, then the three indices.
+
+    The two summaries are ordered by the DOCUMENT LANGUAGE, not by a
+    fixed Resumen/Abstract sequence: t["abstract"] is the one written in
+    `lang` and always comes first, t["abstract_other"] is its translation
+    and always comes second. So pregrado/magister print Resumen then
+    Abstract, and doctorado prints Abstract then Resumen. Swapping these
+    two calls is a defect, not a style choice.
     """
     t, lang = cfg["str"], cfg["lang"]
 
@@ -998,6 +1057,7 @@ def front_section(doc, cfg):
 
     glossary_page(doc, cfg)
 
+    # Document language first, translation second. Do not reorder.
     summary_page(doc, cfg, t["abstract"], lang)
     summary_page(doc, cfg, t["abstract_other"], OTHER_LANG[lang])
 
@@ -1230,8 +1290,19 @@ def build(degree):
         "title": "[Título de la Tesis]" if lang == "es" else "[Thesis Title]",
         "author": "[Nombre del Autor]" if lang == "es" else "[Author Name]",
         "ph_name": "[Nombre]" if lang == "es" else "[Name]",
-        "ph_role": "[Rol / Filiación]" if lang == "es" else "[Role / Affiliation]",
-        "ph_member": "[Nombre] — [Rol]" if lang == "es" else "[Name] — [Role]",
+        # The three fields of \\advisor / \\addexaminator, §13-14. The
+        # SHORT one goes on the title page (one line per person), the
+        # FULL one on the approval page (a block per person). There is
+        # no role placeholder any more: the old "[Rol / Filiación]"
+        # mixed a standing inside the committee with an institution,
+        # and only the advisor carries a role line now.
+        "ph_short": "[Sigla]" if lang == "es" else "[Abbrev.]",
+        "ph_member": ("[Nombre] — [Sigla]" if lang == "es"
+                      else "[Name] — [Abbrev.]"),
+        # Two lines, mirroring the \\\\ a student writes in the .cls.
+        "ph_affil": (["[Escuela o Departamento]", "[Universidad]"]
+                     if lang == "es"
+                     else ["[School or Department]", "[University]"]),
     }
 
     doc = Document()

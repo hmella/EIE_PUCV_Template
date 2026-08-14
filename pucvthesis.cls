@@ -272,6 +272,14 @@
   \fi
   \newcommand{\pucv@str@correferente}{Correferente}
   \newcommand{\pucv@str@committee}{Comisi\'{o}n Evaluadora}
+  %% Heads the whole approving group on the approval page -- director AND
+  %% comision, not the comision alone: the director approves too, which is
+  %% why section 16 lists them together in the first place.
+  %%
+  %% FEMININE on purpose, and it is safe in all three degrees: it agrees
+  %% with the document, and "tesis" and "memoria" are both feminine. A
+  %% masculine "Aprobado por" would be wrong for every one of them.
+  \newcommand{\pucv@str@approvedby}{Aprobada por}
   %% No \pucv@str@sigpageheader: the approval page carries no heading
   %% of its own -- it repeats the title page composition instead.
   %% Removed rather than left unreachable; re-adding one means editing
@@ -301,6 +309,7 @@
   %% title page never expands an undefined macro.
   \newcommand{\pucv@str@correferente}{Co-referee}
   \newcommand{\pucv@str@committee}{Examining Committee}
+  \newcommand{\pucv@str@approvedby}{Approved by}
   \newcommand{\pucv@str@acknowledgements}{Acknowledgements}
   \newcommand{\pucv@str@abstract}{Abstract}
   \newcommand{\pucv@str@abstracten}{Abstract}
@@ -511,20 +520,58 @@
 %%------------------------------------------------------------
 \renewcommand{\title}[1]{\gdef\pucv@title{#1}\gdef\@title{#1}}
 \renewcommand{\author}[1]{\gdef\pucv@author{#1}\gdef\@author{#1}}
-\newcommand{\advisor}[1]{\gdef\pucv@advisor{#1}}
+
+%%---- Supervision: name, short affiliation, full affiliation ----
+%%
+%% Every person on the front pages carries THREE fields, and the two
+%% pages use different ones:
+%%
+%%   #1 name    -- both pages
+%%   #2 short   -- the TITLE page, after an em dash: "Name --- PUCV"
+%%   #3 full    -- the APPROVAL page, on its own line(s) under the
+%%                 name; may contain \\ for a multi-line affiliation
+%%
+%% That split is the whole point of the three arguments: the title
+%% page lists a committee one entry per LINE, so it can only afford an
+%% abbreviation, while the approval page gives each member a block and
+%% can spell the institution out. Passing the same text twice is legal
+%% and simply prints it in both places.
+%%
+%% All three are mandatory in all three degrees, deliberately. Pregrado
+%% has no approval page, so #3 is declared and never typeset -- but a
+%% command whose arity depended on degree= would be a trap far worse
+%% than one unused argument.
+%%
+%% #2 and #3 may be left EMPTY ({}); each one then drops its own
+%% element rather than printing a stray dash or a blank line.
+\newcommand{\advisor}[3]{%
+  \gdef\pucv@advisor{#1}%
+  \gdef\pucv@advisorshort{#2}%
+  \gdef\pucv@advisorfull{#3}%
+}
 %% Pregrado only; ignored for master/phd, which list a
 %% comision evaluadora via \addexaminator instead.
-\newcommand{\correferente}[1]{\gdef\pucv@correferente{#1}}
+\newcommand{\correferente}[3]{%
+  \gdef\pucv@correferente{#1}%
+  \gdef\pucv@correferenteshort{#2}%
+  \gdef\pucv@correferentefull{#3}%
+}
 \newcommand{\degreeyear}[1]{\gdef\pucv@year{#1}}
 
 \gdef\pucv@title{[T\'{i}tulo de la Tesis]}
 \gdef\pucv@author{[Nombre del Autor]}
 \gdef\pucv@correferente{}   % empty = line omitted from title page
+\gdef\pucv@correferenteshort{}
+\gdef\pucv@correferentefull{}
 \ifpucv@bachelor
   \gdef\pucv@advisor{[Profesor Gu\'{i}a]}
 \else
   \gdef\pucv@advisor{[Director de Tesis]}
 \fi
+%% Empty rather than a placeholder: an unset affiliation should print
+%% nothing at all, not "[Afiliacion]" on the front page of a thesis.
+\gdef\pucv@advisorshort{}
+\gdef\pucv@advisorfull{}
 \gdef\pucv@year{\the\year}
 
 %%------------------------------------------------------------
@@ -595,10 +642,21 @@
 \newcounter{pucv@examcount}
 \setcounter{pucv@examcount}{0}
 
-\newcommand{\addexaminator}[2]{%
+%% {name}{short affiliation}{full affiliation} -- the same three fields
+%% as \advisor, see section 13. Short goes on the title page, full on
+%% the approval page; either may be empty.
+%%
+%% There is no ROLE field any more. It used to hold free text such as
+%% "Internal Member, PUCV" or "External Member, MIT", which mixed two
+%% different things -- a standing inside the committee and an
+%% institution -- into one string, and then printed that same string on
+%% both pages. Internal/external is not a distinction the faculty
+%% records on the cover, so the field was removed rather than repurposed.
+\newcommand{\addexaminator}[3]{%
   \stepcounter{pucv@examcount}%
   \expandafter\gdef\csname pucv@exam@\thepucv@examcount @name\endcsname{#1}%
-  \expandafter\gdef\csname pucv@exam@\thepucv@examcount @role\endcsname{#2}%
+  \expandafter\gdef\csname pucv@exam@\thepucv@examcount @short\endcsname{#2}%
+  \expandafter\gdef\csname pucv@exam@\thepucv@examcount @full\endcsname{#3}%
 }
 
 \newcommand{\pucv@foreachexam}[2]{%
@@ -613,7 +671,12 @@
 %% \number\numexpr resolves before the name is assembled -- which is
 %% what lets the pair loop below reach entry #1+1 without \edef.
 \newcommand{\pucv@examname}[1]{\csname pucv@exam@#1@name\endcsname}
-\newcommand{\pucv@examrole}[1]{\csname pucv@exam@#1@role\endcsname}
+%% No accessors for @short and @full. Both are printed through an
+%% emptiness test (\ifcsempty, section 14b) that needs the macro's NAME,
+%% not its expansion, so every call site builds "pucv@exam@N@short" as a
+%% string instead. An accessor returning the text would only be usable
+%% by code that skips the test -- removed rather than left as a second,
+%% wrong way to reach the same field.
 
 %%------------------------------------------------------------
 %% 14b. TWO-COLUMN COMMITTEE LAYOUT  (approval page only)
@@ -625,12 +688,18 @@
 %% Why only the approval page. Both pages overflow with a large
 %% committee, but only one of them is helped by columns:
 %%
-%%   approval page — a slot is already 3 lines tall (rule, name,
-%%     role) plus ~1.3cm of signing space. Pairing halves the number
-%%     of rows and halves the height. Measured: capacity goes from 4
-%%     examiners to at least 10.
+%%   approval page — a block is 3 lines tall (name, school,
+%%     university) plus the gap below it. Pairing halves the number of
+%%     rows and halves the height.
 %%
-%%   title page — an entry is ONE line, "Name --- Role" inline. Half
+%%     The trade-off changed when the blocks gained their full
+%%     affiliation: a half-width column is ~200pt, and a spelled-out
+%%     university line is about that wide, so paired blocks sit on the
+%%     edge of wrapping. Columns still buy more than they cost here --
+%%     unlike on the title page -- but the threshold below was
+%%     re-measured rather than inherited.
+%%
+%%   title page — an entry is ONE line, "Name --- Abbrev" inline. Half
 %%     a page is too narrow for that, so the role drops under the
 %%     name and every entry becomes 2 lines. Five members go from 5
 %%     lines in one column to 3 rows x 2 lines = 6 in two. Measured,
@@ -643,8 +712,16 @@
 %% its closing date line onto a page of its own reports no overfull
 %% \vbox -- so it is only ever caught by looking at the output.
 %%------------------------------------------------------------
+%% Re-measured after the signature rules were dropped and the blocks
+%% gained their full affiliation. One column now holds the advisor plus
+%% FIVE examiners; at six it overflows, and two columns carry it from
+%% there. It was 4, which sent a five-member committee into two columns
+%% one member too early -- and columns are not free here: a spelled-out
+%% "Pontificia Universidad Catolica de Valparaiso" wraps in a half-width
+%% column, so every paired block costs a fourth line. Prefer one column
+%% wherever it fits.
 \newcounter{pucv@maxonecol}
-\setcounter{pucv@maxonecol}{4}
+\setcounter{pucv@maxonecol}{5}
 
 \newif\ifpucv@twocol
 \newcommand{\pucv@setcolmode}{%
@@ -655,20 +732,24 @@
   \fi
 }
 
-%% Walk the examiners two at a time.
+%% Walk the examiners two at a time. Used by the APPROVAL page only,
+%% so the field passed through is the FULL affiliation, never the short
+%% one -- the title page never pairs anything.
 %%   #1 = starting index
-%%   #2 = renderer for a full pair, taking {name}{role}{name}{role}
-%%   #3 = renderer for an odd trailing entry, taking {name}{role}
+%%   #2 = renderer for a full pair, taking {name}{affilcs}{name}{affilcs}
+%%   #3 = renderer for an odd trailing entry, taking {name}{affilcs}
+%% "affilcs" is the NAME OF the macro holding the affiliation, not its
+%% text -- see \pucv@nameshort below for why the distinction matters.
 %% An odd committee therefore ends with one full-width centered entry
 %% rather than a half-empty row.
 \newcommand{\pucv@foreachexampair}[3]{%
   \ifnum#1>\value{pucv@examcount}\else
     \ifnum\numexpr#1+1\relax>\value{pucv@examcount}\relax
-      #3{\pucv@examname{#1}}{\pucv@examrole{#1}}%
+      #3{\pucv@examname{#1}}{pucv@exam@#1@full}%
     \else
-      #2{\pucv@examname{#1}}{\pucv@examrole{#1}}%
+      #2{\pucv@examname{#1}}{pucv@exam@#1@full}%
         {\pucv@examname{\number\numexpr#1+1\relax}}%
-        {\pucv@examrole{\number\numexpr#1+1\relax}}%
+        {pucv@exam@\number\numexpr#1+1\relax @full}%
     \fi
     \expandafter\pucv@foreachexampair
       \expandafter{\the\numexpr#1+2\relax}{#2}{#3}%
@@ -690,77 +771,122 @@
 }
 
 %%---- title page renderer ------------------------------------
-%% "Name --- Role" on one line. ALWAYS one column, at any committee
+%% "Name --- SHORT" on one line. ALWAYS one column, at any committee
 %% size -- see the note above on why two columns cannot help here.
+%%
+%% The short affiliation is what keeps this to one line; the full one
+%% would wrap and double the height of the block, which is exactly the
+%% overflow section 14b exists to avoid. The dash and the abbreviation
+%% are dropped together when the field is empty, so an entry with no
+%% affiliation prints as a bare name rather than "Name ---".
+%%
+%% #2 is the NAME OF the macro holding the short affiliation, not the
+%% macro itself. That is not a style choice: \ifblank does not expand its
+%% argument, so testing \pucv@advisorshort directly reports "not blank"
+%% for the control sequence whatever is behind it, and an unset
+%% affiliation printed a bare trailing dash. \ifcsempty builds the name
+%% and looks at the body, which is the test actually wanted here.
+%%
+%% UPRIGHT, not italic. The abbreviation used to be \itshape, inherited
+%% from the role text it replaced -- a role is a description of a person
+%% and reads as an aside, but an institution is a proper name and does
+%% not. It also put the whole page out of step with itself: nothing else
+%% in the title-page stack is italic, and the .docx never italicised this
+%% either, so the two formats disagreed. The em dash already separates
+%% the two fields; the change in shape was doing nothing the dash was not.
+%% The role line on the APPROVAL page stays italic -- it really is a role.
+\newcommand{\pucv@nameshort}[2]{%
+  #1\ifcsempty{#2}{}{\enspace{---}\enspace\csname #2\endcsname}%
+}
 \newcommand{\pucv@titleexam}[1]{%
-  \csname pucv@exam@#1@name\endcsname
-  \enspace{---}\enspace
-  {\small\itshape\csname pucv@exam@#1@role\endcsname}\\[2pt]%
+  \pucv@nameshort{\pucv@examname{#1}}{pucv@exam@#1@short}\\[2pt]%
 }
 
-%% Blank space left for the actual handwritten signature, above each
-%% rule. Deliberately GLUE, not a rigid length:
+%% Separation BETWEEN member blocks on the approval page. Deliberately
+%% GLUE, not a rigid length:
 %%
-%%   plus  — with few examiners the slots spread down the page
+%%   plus  — with a small committee the blocks spread down the page
 %%           instead of huddling under the degree line;
-%%   minus — with many they compress before the page overflows.
+%%   minus — with a large one they compress before the page overflows.
 %%
-%% A rigid 1.5cm overflowed the approval page at advisor + three
-%% examiners, spilling the date line onto a page of its own. The
-%% stretch component is smaller than the closing \vfill's, so slack
+%% The stretch component is smaller than the closing \vfill's, so slack
 %% still pools at the bottom rather than inflating every gap.
 %%
-%% Shrink is sized to buy one more slot than the natural size fits:
-%% measured page by page, the page holds the advisor plus up to FOUR
-%% examiners. Beyond that it overflows -- reduce this length (or the
-%% 1.6cm gap above the first slot in section 16) to go further.
+%% It used to be 1.3cm, and that was not separation: it was blank space
+%% left above each rule for a handwritten signature. The signatures are
+%% collected on a separate institutional form, so the rules went (see
+%% \pucv@memberblock below) and this became an ordinary gap between
+%% blocks -- 0.55cm, about a third of what it was. Each block is now
+%% taller (name + affiliation lines instead of name + role), so the two
+%% changes roughly cancel and the page holds a similar committee.
 \newlength{\pucv@sigskip}
-\setlength{\pucv@sigskip}{1.3cm plus 0.3fil minus 0.55cm}
+\setlength{\pucv@sigskip}{0.55cm plus 0.25fil minus 0.2cm}
 
-%% Rule width as a FRACTION of the enclosing \linewidth, which is the
-%% page in one column and the minipage in two -- so the rule tracks
-%% its column without the callers knowing which mode they are in. The
-%% fraction itself differs: 0.68 of a full page leaves a comfortable
-%% margin, but 0.68 of a half page is shorter than the names above it.
-\newcommand{\pucv@sigrulefrac}{0.68}
+%% Leading INSIDE one block. The document is \onehalfspacing, which is
+%% right for running prose and much too airy for a three-line stack of
+%% name / school / university -- it made one member read as three
+%% unrelated lines. \singlespacing pulls the block together so it reads
+%% as one unit, which is what makes \pucv@sigskip legible as the
+%% boundary between members.
+\newcommand{\pucv@blockspacing}{\singlespacing}
 
-%% The content of one signature slot -- rule, name, role -- with NO
-%% trailing space, so it can be stacked or dropped into a minipage.
-%% Vertical space between slots is added by the callers below, never
-%% here: a \vspace at the end of a minipage is discarded.
+%% The content of one approval-page block, with NO trailing space, so
+%% it can be stacked or dropped into a minipage. Vertical space between
+%% blocks is added by the callers below, never here: a \vspace at the
+%% end of a minipage is discarded.
+%%
+%%   #1 name           -- always printed
+%%   #2 affiliation    -- full form, may contain \\; dropped if empty
+%%                        (as the NAME OF the macro holding it, see
+%%                        \pucv@nameshort -- it is dropped when that
+%%                        macro is empty)
+%%   #3 role label     -- "Director de Tesis" for the advisor, and
+%%                        literally EMPTY for every committee member --
+%%                        so \ifblank is the right test for this one
 %%
 %% Shared by the advisor and by every committee member, so the
-%% supervisor's block is identical to the examiners' rather than a
-%% special case -- the whole point of listing them together.
+%% supervisor's block is identical to the examiners' apart from that
+%% last line -- the whole point of listing them together.
 %%
-%% \rule, not \underline{\hspace{..}}: the rule sits on the baseline
-%% and cannot be stretched by the centering.
-\newcommand{\pucv@sigblock}[2]{%
-  \rule{\pucv@sigrulefrac\linewidth}{0.4pt}\par%
-  \vspace{3pt}%
-  {\small #1\par}%
-  {\small\itshape #2\par}%
+%% There is NO signature rule. The page identifies who approves the
+%% thesis; the signatures themselves go on a separate institutional
+%% form, so a rule here would be an empty gesture taking a centimetre
+%% of vertical space per member. Removed rather than left as decoration,
+%% per the convention in this file -- which is also why \pucv@sigrulefrac
+%% is gone: nothing measured a rule any more.
+%%
+%% Committee members pass an empty #3 on purpose. The old field held
+%% free text like "Internal Member, PUCV"; internal/external is not a
+%% distinction the cover records, and the institution is already on the
+%% affiliation line above. See \addexaminator in section 14.
+\newcommand{\pucv@memberblock}[3]{%
+  {\pucv@blockspacing
+    {\small #1\par}%
+    \ifcsempty{#2}{}{{\small\csname #2\endcsname\par}}%
+    \ifblank{#3}{}{{\small\itshape #3\par}}%
+  }%
 }
 
-%% One slot across the full width — the advisor, a small committee,
+%% One block across the full width — the advisor, a small committee,
 %% or the odd trailing member of a large one.
-\newcommand{\pucv@sigslot}[2]{%
-  \pucv@sigblock{#1}{#2}%
+\newcommand{\pucv@sigslot}[3]{%
+  \pucv@memberblock{#1}{#2}{#3}%
   \vspace{\pucv@sigskip}%
 }
 
+%% Committee members never carry a role line, so the two renderers the
+%% pair loop calls take {name}{affiliation} and pass an empty third.
+\newcommand{\pucv@sigslotexam}[2]{\pucv@sigslot{#1}{#2}{}}
+
 \newcommand{\pucv@sigexam}[1]{%
-  \pucv@sigslot{\csname pucv@exam@#1@name\endcsname}%
-               {\csname pucv@exam@#1@role\endcsname}%
+  \pucv@sigslot{\pucv@examname{#1}}{pucv@exam@#1@full}{}%
 }
 
-%% Two slots side by side. \renewcommand inside each minipage is
-%% local to it, so the wider fraction never leaks out to the advisor
-%% slot above or the odd trailing slot below.
+%% Two blocks side by side.
 \newcommand{\pucv@sigrow}[4]{%
   \pucv@twoup
-    {\renewcommand{\pucv@sigrulefrac}{0.92}\pucv@sigblock{#1}{#2}}%
-    {\renewcommand{\pucv@sigrulefrac}{0.92}\pucv@sigblock{#3}{#4}}%
+    {\pucv@memberblock{#1}{#2}{}}%
+    {\pucv@memberblock{#3}{#4}{}}%
   \vspace{\pucv@sigskip}%
 }
 
@@ -820,12 +946,20 @@
     }%
     \vspace{1.5cm minus 0.6cm}%
     {\small%
-      \textbf{\pucv@str@advisor:}\enspace\pucv@advisor\par%
+      %% Everyone on this page is "Name --- SHORT AFFILIATION": the
+      %% supervisor through \pucv@nameshort exactly like each examiner,
+      %% so the three roles differ only in their label. The FULL
+      %% affiliation belongs to the approval page (section 16); putting
+      %% it here would wrap every entry onto a second line and eat the
+      %% shrink this page depends on.
+      \textbf{\pucv@str@advisor:}\enspace
+        \pucv@nameshort{\pucv@advisor}{pucv@advisorshort}\par%
       \ifpucv@bachelor
         %% Pregrado: profesor guia + correferente, no committee.
         \ifdefempty{\pucv@correferente}{}{%
           \vspace{8pt}%
-          \textbf{\pucv@str@correferente:}\enspace\pucv@correferente\par%
+          \textbf{\pucv@str@correferente:}\enspace
+            \pucv@nameshort{\pucv@correferente}{pucv@correferenteshort}\par%
         }%
       \else
         \ifnum\value{pucv@examcount}>0\relax
@@ -856,20 +990,31 @@
 %%  [Thesis title, \Large\bfseries, centered]   <- as on the title page
 %%  [Author name, \large, centered]
 %%  [Degree statement, \small, centered]
-%%  [Signature slot: advisor]                   <- guia / director signs too
-%%  [Signature slot: one per committee member]
+%%  ["Aprobada por:" / "Approved by:", \small\bfseries, centered]
+%%  [Block: advisor    — name / full affiliation / role label]
+%%  [Block: one per committee member — name / full affiliation]
 %%  [vfill]
 %%  [Date, centered]                            <- date only, no location
 %%
 %% There is deliberately NO "Pagina de Aprobacion" heading and no
 %% rule beneath it. The page is meant to read as the title page with
-%% signature lines, not as a separate administrative form -- which is
-%% also why \pucv@str@sigpageheader no longer exists in section 7.
+%% the approving parties named under it, not as a separate
+%% administrative form -- which is also why \pucv@str@sigpageheader no
+%% longer exists in section 7.
+%%
+%% NO SIGNATURE RULES EITHER, and that is what this page is for now.
+%% It used to leave ~1.3cm of blank above a rule per person. The
+%% signatures are collected on a separate institutional form, so the
+%% rules named a ceremony that never happens on this sheet while
+%% costing the most vertical space on it. What replaced them is
+%% information: each person's FULL affiliation, spelled out on its own
+%% line(s) under the name -- the field the title page can only afford
+%% to abbreviate. See \pucv@memberblock in section 14b.
 %%
 %% The advisor is rendered through the same \pucv@sigslot as the
 %% examiners, labelled with \pucv@str@advisor, so it says "Director
 %% de Tesis" or "Profesor Guia" according to the degree, exactly as
-%% on the title page.
+%% on the title page. It is the only block that carries such a label.
 %%------------------------------------------------------------
 \newcommand{\makesignaturepage}{%
   \ifpucv@bachelor
@@ -905,16 +1050,32 @@
         \par%
       }%
       %% Shrinkable too, so a large committee compresses this gap
-      %% before it compresses the space left to sign in.
-      \vspace{1.6cm minus 0.6cm}%
-      %% The advisor always keeps a full-width slot, even in two-column
+      %% before it compresses the blocks below.
+      \vspace{1.1cm minus 0.45cm}%
+      %% "Aprobada por:" / "Approved by:" heads the whole approving
+      %% group, the advisor included -- he or she is the first entry
+      %% below, not a separate case. It sits above the first block, not
+      %% between the advisor and the committee, for exactly that reason.
+      %%
+      %% This is the ONE heading on the page. The removed
+      %% \pucv@str@sigpageheader was different: it titled the SHEET
+      %% ("Pagina de Aprobacion"), which made it read as an
+      %% administrative form. This one labels a list.
+      {\small\bfseries\pucv@str@approvedby:\par}%
+      \vspace{0.5cm minus 0.2cm}%
+      %% The advisor always keeps a full-width block, even in two-column
       %% mode: pairing the supervisor next to an examiner would flatten
       %% a distinction the title page makes.
-      \pucv@sigslot{\pucv@advisor}{\pucv@str@advisor}%
+      %%
+      %% The advisor is the ONLY block with a role line -- it closes
+      %% with "Director de Tesis" / "Thesis Advisor", matching the
+      %% label the title page gives the same person. Committee members
+      %% close with their affiliation and nothing else.
+      \pucv@sigslot{\pucv@advisor}{pucv@advisorfull}{\pucv@str@advisor}%
       \ifnum\value{pucv@examcount}>0\relax
         \pucv@setcolmode
         \ifpucv@twocol
-          \pucv@foreachexampair{1}{\pucv@sigrow}{\pucv@sigslot}%
+          \pucv@foreachexampair{1}{\pucv@sigrow}{\pucv@sigslotexam}%
         \else
           \pucv@foreachexam{1}{\pucv@sigexam}%
         \fi

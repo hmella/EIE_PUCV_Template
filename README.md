@@ -72,7 +72,7 @@ está la explicación.
 | `docx/` | Plantillas de Word, si escribes en Word en vez de LaTeX. | No |
 | `tools/` | El generador de los `.docx` y su especificación. No hace falta para compilar la tesis. | No |
 | `CONTRIBUTING.md` | Sólo para quien mantiene la plantilla. | No |
-| `LICENSE` | MIT para el código. Los escudos de `logos_pucv/` **no** entran: son marca de la PUCV. | No |
+| `LICENSE` | MIT para el código. Quedan fuera los escudos (marca de la PUCV) y las fuentes de `docx/fonts/` (GUST Font License). | No |
 | `.gitignore` | Deja fuera los auxiliares de LaTeX si versionas con git. | No |
 
 **Hay un solo archivo principal para los tres grados.** No busques una versión
@@ -88,8 +88,9 @@ están marcadas con comentarios donde corresponde:
 | Opciones | `degree=bachelor` + `career=` | `degree=master` | `degree=phd` |
 | Idioma | español (obligatorio) | español o inglés | inglés (obligatorio) |
 | Supervisión | `\correferente` | `\addexaminator` | `\addexaminator` |
-| Página de firmas | no lleva | sí | sí |
+| Página de aprobación | no lleva | sí | sí |
 | Resúmenes | `pucvabstract` + `pucvabstracten` | `pucvabstract` + `pucvabstracten` | `pucvabstract` + **`pucvresumen`** |
+| Orden de los resúmenes | Resumen, luego Abstract | Resumen, luego Abstract (o al revés si `lang=english`) | **Abstract, luego Resumen** |
 
 > **No edites `pucvthesis.cls`.** Todo lo que un estudiante necesita cambiar
 > se controla desde `main.tex`. Si crees que necesitas modificar la clase,
@@ -188,7 +189,8 @@ doctorado esta opción se ignora.
 Por eso casi nunca necesitas escribir `lang=`: el valor correcto se deduce del
 grado. **El magíster es el único caso con elección real.**
 
-Una tesis en inglés igual lleva un **resumen en español** — ver
+Una tesis en inglés igual lleva un **resumen en español**, y va *después* del
+abstract: el resumen en el idioma del documento siempre va primero — ver
 [Páginas preliminares](#páginas-preliminares).
 
 ### Si te equivocas al escribir una opción
@@ -212,10 +214,39 @@ Van en el preámbulo de `main.tex`, **antes** de `\begin{document}`.
 ```latex
 \title{Título completo de la tesis}
 \author{Tu Nombre Completo}
-\advisor{Dr. Nombre del Profesor}
+\advisor{Dr. Nombre del Profesor}{PUCV}
+        {Escuela de Ingeniería Eléctrica \\
+         Pontificia Universidad Católica de Valparaíso}
 \degreeyear{2026}
 \degreemonth{3}                    % opcional
 ```
+
+### Los tres argumentos de `\advisor`
+
+`\advisor` no lleva sólo el nombre. Lleva tres cosas, y cada una sale en una
+página distinta:
+
+| # | Qué es | Dónde sale |
+|---|---|---|
+| 1 | Nombre | Portada **y** página de aprobación |
+| 2 | Abreviación | Sólo la portada, tras un guión: `Nombre — PUCV` |
+| 3 | Afiliación completa | Sólo la página de aprobación, en sus propias líneas |
+
+El desdoblamiento es por espacio. En la portada cada persona ocupa **una
+línea**, así que sólo cabe la sigla; en la página de aprobación cada persona
+tiene un **bloque propio** y la institución se escribe entera. El `\\` del
+tercer argumento separa escuela de universidad.
+
+Si te da lo mismo, repite el mismo texto en los argumentos 2 y 3. Y si dejas
+alguno **vacío** (`{}`), esa parte no se imprime: no queda un guión suelto ni
+una línea en blanco.
+
+En pregrado el tercer argumento se escribe igual aunque no se use — la memoria
+no lleva página de aprobación. Es a propósito: un comando que cambiara de forma
+según el grado sería peor que un argumento de más.
+
+`\correferente` y `\addexaminator` toman **exactamente los mismos tres
+argumentos**.
 
 ### `\advisor` cambia de rótulo solo
 
@@ -223,8 +254,8 @@ Tú siempre escribes `\advisor`; la clase pone la etiqueta correcta:
 
 | Grado | Rótulo | Segundo rol |
 |---|---|---|
-| Pregrado | **Profesor Guía** | **Correferente**, con `\correferente{...}` (opcional) |
-| Magíster / Doctorado | **Director de Tesis** | **Comisión Evaluadora**, con `\addexaminator{...}{...}` |
+| Pregrado | **Profesor Guía** | **Correferente**, con `\correferente{...}{...}{...}` (opcional) |
+| Magíster / Doctorado | **Director de Tesis** | **Comisión Evaluadora**, con `\addexaminator{...}{...}{...}` |
 
 ### `\degreemonth` es opcional
 
@@ -241,18 +272,28 @@ que sigue correcto si más adelante cambias `lang=`.
 
 ### Comisión evaluadora — magíster y doctorado
 
-Una línea por integrante. Aparecen en la portada y en la página de firmas, en el
-orden en que las escribas:
+Un `\addexaminator` por integrante, con los mismos tres argumentos que
+`\advisor`. Aparecen en la portada y en la página de aprobación, en el orden en
+que las escribas:
 
 ```latex
-\addexaminator{Prof. Nombre Uno, Ph.D.}{Miembro Interno, PUCV}
-\addexaminator{Prof. Nombre Dos, Ph.D.}{Miembro Externo, USM}
+\addexaminator{Prof. Nombre Uno, Ph.D.}{PUCV}
+              {Escuela de Ingeniería Eléctrica \\
+               Pontificia Universidad Católica de Valparaíso}
+\addexaminator{Prof. Nombre Dos, Ph.D.}{USM}
+              {Departamento de Electrónica \\
+               Universidad Técnica Federico Santa María}
 ```
+
+**No se declara si el integrante es interno o externo.** Esa distinción no va en
+la portada: la institución de cada uno ya lo dice.
 
 ### Correferente — sólo pregrado, opcional
 
 ```latex
-\correferente{Dra. Ana María Torres, Ph.D.}
+\correferente{Dra. Ana María Torres, Ph.D.}{PUCV}
+             {Escuela de Ingeniería Eléctrica \\
+              Pontificia Universidad Católica de Valparaíso}
 ```
 
 Si no lo defines, esa línea simplemente no aparece.
@@ -262,10 +303,12 @@ Si no lo defines, esa línea simplemente no aparece.
 | Página | Límite |
 |---|---|
 | Portada | hasta **8** (7 si tu título ocupa tres líneas) |
-| Página de firmas | **16 o más** |
+| Página de aprobación | **10 o más** |
 
-Sobre 4 examinadores, la página de firmas pasa sola a dos columnas. El profesor
-guía conserva su franja completa arriba. Si te pasas del límite de la portada,
+Hasta 5 integrantes la página de aprobación va en una columna; sobre eso pasa
+sola a dos, y el profesor guía o director conserva su bloque completo arriba. En
+dos columnas la afiliación completa puede partirse en dos líneas: es el precio
+de que quepan más. Si te pasas del límite de la portada,
 el aviso es visual: la fecha del pie se va sola a una página aparte. **LaTeX no
 emite advertencia por esto**, así que revisa la portada con el ojo antes de
 entregar.
@@ -280,7 +323,7 @@ Van entre `\frontmatter` y `\mainmatter`, en este orden:
 \frontmatter
 
 \maketitlepage                        % portada — obligatoria
-\makesignaturepage                    % firmas — magíster y doctorado
+\makesignaturepage                    % aprobación — magíster y doctorado
 \makededicationpage{A mi familia.}    % opcional
 
 \begin{pucvacknowledgements}
@@ -291,8 +334,8 @@ Van entre `\frontmatter` y `\mainmatter`, en este orden:
   \abbrev{MPC}{Model Predictive Control}
 \end{pucvabbreviations}
 
-\begin{pucvabstract} ... \end{pucvabstract}
-\begin{pucvresumen}  ... \end{pucvresumen}
+\begin{pucvabstract} ... \end{pucvabstract}   % 1º: idioma del documento
+\begin{pucvresumen}  ... \end{pucvresumen}    % 2º: la traducción
 
 \tableofcontents
 \listoffigures
@@ -302,18 +345,32 @@ Van entre `\frontmatter` y `\mainmatter`, en este orden:
 `\frontmatter` numera estas páginas con romanos (i, ii, iii...); `\mainmatter`
 reinicia en 1 con árabigos.
 
-### La página de firmas
+### La página de aprobación
 
 Sólo existe en magíster y doctorado. En pregrado la clase la omite sola y te
 avisa, así que puedes dejar la línea escrita sin romper nada.
 
-Firman el profesor guía / director **y** cada integrante de la comisión.
+Repite la composición de la portada sin el escudo y nombra a quienes aprueban la
+tesis: el profesor guía / director **y** cada integrante de la comisión. Cada
+persona ocupa un bloque centrado —nombre, afiliación completa y, sólo en el caso
+del director, el rótulo de su rol:
 
-### Resumen y Abstract: cuál va con cuál
+```
+        Dr. Nombre del Profesor
+    Escuela de Ingeniería Eléctrica
+Pontificia Universidad Católica de Valparaíso
+           Director de Tesis
+```
+
+**No lleva líneas para firmar.** Las firmas se recogen en el formulario
+institucional aparte, no en esta hoja, así que una raya bajo cada nombre no
+servía de nada y se llevaba el espacio vertical que hoy ocupa la afiliación.
+
+### Resumen y Abstract: cuál va con cuál, y en qué orden
 
 Hay tres entornos y se usan **de a pares**:
 
-| Tu tesis está en | Usa | Y además |
+| Tu tesis está en | Primero | Después |
 |---|---|---|
 | Español | `pucvabstract` → *Resumen* | `pucvabstracten` → *Abstract* |
 | Inglés | `pucvabstract` → *Abstract* | `pucvresumen` → *Resumen* |
@@ -321,6 +378,19 @@ Hay tres entornos y se usan **de a pares**:
 `pucvabstract` es siempre el resumen **en el idioma de tu tesis**. El otro es la
 traducción obligatoria, y su título nunca se traduce: `pucvresumen` siempre se
 titula "Resumen" y `pucvabstracten` siempre "Abstract".
+
+**El orden también depende del idioma.** Primero va el resumen en el idioma del
+documento y después su traducción:
+
+- Tesis en **español** (pregrado, y magíster en español) → **Resumen** primero,
+  **Abstract** después.
+- Tesis en **inglés** (doctorado, y magíster en inglés) → **Abstract** primero,
+  **Resumen** después.
+
+Como `pucvabstract` es siempre el del idioma del documento, la regla se cumple
+sola si lo escribes primero y la traducción después. **La clase no ordena nada
+por ti:** imprime los entornos en el orden en que aparezcan en `main.tex`, así
+que el orden lo decides tú al escribirlos.
 
 Ambas traducciones se componen con la silabación de su propio idioma, aunque el
 resto del documento esté en el otro.
@@ -541,24 +611,24 @@ mitad de lo que agregaste y vuelve a compilar para acotar dónde está.
 |---|---|---|
 | `\title{...}` | sí | |
 | `\author{...}` | sí | |
-| `\advisor{...}` | sí | El rótulo cambia según el grado |
+| `\advisor{nombre}{abrev}{afiliación}` | sí | El rótulo cambia según el grado |
 | `\degreeyear{...}` | sí | |
 | `\degreemonth{...}` | no | Número 1–12 o texto libre |
-| `\correferente{...}` | no | Sólo pregrado |
-| `\addexaminator{nombre}{rol}` | no | Sólo magíster/doctorado; repetible |
+| `\correferente{nombre}{abrev}{afiliación}` | no | Sólo pregrado |
+| `\addexaminator{nombre}{abrev}{afiliación}` | no | Sólo magíster/doctorado; repetible |
 
 ### Páginas y entornos (dentro del documento)
 
 | Comando / entorno | Título que imprime |
 |---|---|
 | `\maketitlepage` | portada |
-| `\makesignaturepage` | página de firmas (magíster/doctorado) |
+| `\makesignaturepage` | página de aprobación (magíster/doctorado) |
 | `\makededicationpage{...}` | dedicatoria, sin título |
 | `pucvacknowledgements` | Agradecimientos / Acknowledgements |
 | `pucvabbreviations` + `\abbrev{}{}` | Glosario / Glossary |
-| `pucvabstract` | Resumen / Abstract (según el idioma) |
-| `pucvabstracten` | Abstract (siempre) |
-| `pucvresumen` | Resumen (siempre) |
+| `pucvabstract` | Resumen / Abstract (según el idioma) — va **primero** |
+| `pucvabstracten` | Abstract (siempre) — va **después**, en tesis en español |
+| `pucvresumen` | Resumen (siempre) — va **después**, en tesis en inglés |
 
 ### Longitudes ajustables
 

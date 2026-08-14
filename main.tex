@@ -75,15 +75,16 @@
 %%    Tesis de doctorado (siempre en inglés):
 %%      \documentclass[degree=phd]{pucvthesis}
 %%
-%%  El ejemplo de abajo es un magíster en español. lang=spanish va
-%%  escrito aunque sea el valor por defecto, para dejar visible que
-%%  el magíster es el único grado donde tienes la opción: cámbialo
-%%  a lang=english y el documento entero se traduce.
+%%  El ejemplo de abajo es un doctorado, que va siempre en inglés.
+%%  lang=english va escrito aunque sea el valor por defecto de phd,
+%%  para dejar visible de qué idioma es el documento: de él dependen
+%%  los títulos automáticos, la silabación y —esto es lo que más se
+%%  olvida— EL ORDEN de las páginas de resumen.
 %%
-%%  Si lo haces, acuérdate de cambiar también el par de resúmenes
-%%  más abajo (está indicado dónde).
+%%  Si cambias el grado o el idioma, acuérdate de revisar el par de
+%%  resúmenes más abajo y su orden (está indicado dónde).
 %%------------------------------------------------------------
-\documentclass[degree=master, lang=spanish]{pucvthesis}
+\documentclass[degree=phd, lang=english]{pucvthesis}
 
 
 %%============================================================
@@ -126,7 +127,7 @@
 %%============================================================
 %%  3. DATOS DE LA TESIS
 %%============================================================
-%%  Todo lo que aparece en la portada y en la página de firmas
+%%  Todo lo que aparece en la portada y en la página de aprobación
 %%  se define aquí, no dentro del documento.
 %%------------------------------------------------------------
 
@@ -138,11 +139,40 @@
 %% Tu nombre completo, como aparece en tu certificado.
 \author{Jane Elizabeth Smith}
 
-%% Profesor a cargo. La etiqueta cambia sola según el grado:
-%%   pregrado           -> "Profesor Guía"
-%%   magíster/doctorado -> "Director de Tesis"
-%% Tú siempre escribes \advisor; la clase pone el rótulo correcto.
-\advisor{Dr.\ Advisor Name, Ph.D.}
+%%------------------------------------------------------------
+%%  Profesor a cargo — TRES argumentos
+%%
+%%  La etiqueta cambia sola según el grado:
+%%    pregrado           -> "Profesor Guía"
+%%    magíster/doctorado -> "Director de Tesis"
+%%  Tú siempre escribes \advisor; la clase pone el rótulo correcto.
+%%
+%%  Los tres argumentos son, en orden:
+%%
+%%    1. NOMBRE            va en las dos páginas
+%%    2. ABREVIACIÓN       va en la PORTADA, tras un guión:
+%%                         "Director de Tesis: Nombre — PUCV"
+%%    3. AFILIACIÓN COMPLETA
+%%                         va en la SEGUNDA PÁGINA, en sus propias
+%%                         líneas bajo el nombre. Usa \\ para separar
+%%                         escuela y universidad.
+%%
+%%  ¿Por qué dos veces la misma institución? Porque las dos páginas
+%%  tienen espacio distinto. En la portada cada persona ocupa UNA
+%%  línea, así que sólo cabe la sigla; en la segunda página cada
+%%  persona tiene un bloque propio y la institución se escribe
+%%  entera. Si te da lo mismo, puedes repetir el mismo texto en los
+%%  dos argumentos.
+%%
+%%  Los argumentos 2 y 3 pueden ir vacíos ({}): entonces esa parte
+%%  simplemente no se imprime, sin dejar guiones ni líneas sueltas.
+%%
+%%  En pregrado el argumento 3 se declara igual, aunque no se use:
+%%  la memoria de pregrado no lleva segunda página.
+%%------------------------------------------------------------
+\advisor{Dr.\ Advisor Name, Ph.D.}{PUCV}
+        {School of Electrical Engineering \\
+         Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %% Año de graduación.
 \degreeyear{2024}
@@ -158,26 +188,45 @@
 %%------------------------------------------------------------
 %%  Comisión evaluadora — SÓLO magíster y doctorado
 %%
-%%  Repite \addexaminator una vez por integrante. El primer
-%%  argumento es el nombre y el segundo su rol o filiación.
-%%  Aparecen en la portada y en la página de firmas, en el mismo
-%%  orden en que los escribas aquí.
+%%  Repite \addexaminator una vez por integrante. Toma los MISMOS
+%%  tres argumentos que \advisor:
+%%
+%%    \addexaminator{Nombre}{Abreviación}{Afiliación completa}
+%%
+%%  Aparecen en la portada y en la segunda página, en el mismo orden
+%%  en que los escribas aquí.
+%%
+%%  NO se indica si el integrante es interno o externo: eso no va en
+%%  la portada. La institución de cada uno ya lo dice, y por eso el
+%%  tercer integrante del ejemplo es de otra universidad.
 %%
 %%  En pregrado NO se usa: ahí va \correferente (ver abajo).
 %%  Si lo usas en pregrado, la clase avisa y lo ignora.
 %%------------------------------------------------------------
-\addexaminator{Prof.\ Internal Member One, Ph.D.}{Internal Member, PUCV}
-\addexaminator{Internal Member Two, Ph.D.}{Internal Member, PUCV}
-\addexaminator{Prof.\ External Member, Ph.D.}{External Member, MIT}
+\addexaminator{Prof.\ Committee Member One, Ph.D.}{PUCV}
+              {School of Electrical Engineering \\
+               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+\addexaminator{Committee Member Two, Ph.D.}{PUCV}
+              {School of Electrical Engineering \\
+               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+\addexaminator{Prof.\ Committee Member Three, Ph.D.}{MIT}
+              {Department of Electrical Engineering and Computer Science \\
+               Massachusetts Institute of Technology}
 
 %%------------------------------------------------------------
 %%  Correferente — SÓLO pregrado, y opcional
 %%
-%%  Descomenta la línea siguiente si tu memoria tiene
-%%  correferente. Si la dejas comentada, esa línea simplemente no
-%%  aparece en la portada.
+%%  Mismos tres argumentos que \advisor. Descomenta las líneas
+%%  siguientes si tu memoria tiene correferente; si las dejas
+%%  comentadas, esa línea simplemente no aparece en la portada.
+%%
+%%  El tercer argumento no se imprime en pregrado (no hay segunda
+%%  página), pero se escribe igual para que el comando sea el mismo
+%%  en los tres grados.
 %%------------------------------------------------------------
-% \correferente{Dra.\ Ana María Torres, Ph.D.}
+% \correferente{Dra.\ Ana Mar\'{i}a Torres, Ph.D.}{PUCV}
+%              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+%               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %%------------------------------------------------------------
 %%  Estilo bibliográfico
@@ -207,11 +256,16 @@
 %% Portada. Obligatoria en todos los grados.
 \maketitlepage
 
-%% Página de firmas. Sólo magíster y doctorado: en pregrado la
+%% Página de aprobación. Sólo magíster y doctorado: en pregrado la
 %% clase la omite sola y te avisa, así que puedes dejarla escrita
 %% aunque estés haciendo una memoria.
-%% Firman el profesor guía / director y cada integrante de la
-%% comisión evaluadora.
+%%
+%% Lista al director de tesis y a cada integrante de la comisión
+%% evaluadora, con su afiliación completa (el tercer argumento de
+%% \advisor y \addexaminator).
+%%
+%% NO lleva líneas para firmar: las firmas van en el formulario
+%% institucional aparte, no en esta hoja.
 \makesignaturepage
 
 %% Dedicatoria (opcional). Borra el bloque completo si no la
@@ -264,36 +318,54 @@
 %%  Ninguno traduce su título: pucvresumen siempre se titula
 %%  "Resumen" y pucvabstracten siempre "Abstract".
 %%
-%%  Este documento está en ESPAÑOL (lang=spanish arriba), así que
-%%  usa el par pucvabstract + pucvabstracten.
+%%  EL ORDEN TAMBIÉN DEPENDE DEL IDIOMA
+%%  -----------------------------------
+%%  Primero va el resumen EN EL IDIOMA DEL DOCUMENTO y después su
+%%  traducción. Nunca al revés:
 %%
-%%  Si cambias a lang=english, reemplaza pucvabstracten por
-%%  pucvresumen: allí pucvabstract pasa a titularse "Abstract" y el
-%%  resumen en español lo aporta pucvresumen.
+%%    Tesis en español (pregrado, magíster en español):
+%%        1º Resumen    2º Abstract
+%%    Tesis en inglés  (doctorado, magíster en inglés):
+%%        1º Abstract   2º Resumen
+%%
+%%  Como pucvabstract es siempre el del idioma del documento, la
+%%  regla se cumple sola si lo escribes PRIMERO y la traducción
+%%  después. La clase no ordena nada por ti: imprime los entornos
+%%  en el orden en que los escribas aquí.
+%%
+%%  Este documento está en INGLÉS (lang=english arriba), así que
+%%  usa el par pucvabstract + pucvresumen, en ese orden: Abstract
+%%  primero, Resumen después.
+%%
+%%  Si cambias a lang=spanish, reemplaza pucvresumen por
+%%  pucvabstracten e intercambia también los contenidos: allí
+%%  pucvabstract pasa a titularse "Resumen" y sigue yendo primero.
 %%
 %%  OJO: no uses los tres a la vez, ni el par equivocado. La clase
 %%  no te lo impide, simplemente imprime dos capítulos con el mismo
 %%  título y te enteras al mirar el índice.
 %%------------------------------------------------------------
+
+%% 1º — Resumen en el idioma del documento. Aquí, inglés.
 \begin{pucvabstract}
+  \lipsum[3]
+
+  \bigskip
+  \noindent\textbf{Keywords:} model predictive control, multilevel power
+  converters, space vector modulation, electrical engineering.
+\end{pucvabstract}
+
+%% 2º — Resumen en español, obligatorio en una tesis escrita en inglés.
+%% Su contenido se compone con silabación española aunque el resto del
+%% documento esté en inglés.
+\begin{pucvresumen}
   \lipsum[2]
 
   \bigskip
   \noindent\textbf{Palabras clave:} control predictivo basado en modelo,
   convertidores de potencia multinivel, modulaci\'{o}n vectorial,
   ingenier\'{i}a el\'{e}ctrica.
-\end{pucvabstract}
-
-%% Abstract en inglés, obligatorio en una tesis escrita en español.
-%% Su contenido se compone con silabación inglesa aunque el resto del
-%% documento esté en español.
-\begin{pucvabstracten}
-  \lipsum[3]
-
-  \bigskip
-  \noindent\textbf{Keywords:} model predictive control, multilevel power
-  converters, space vector modulation, electrical engineering.
-\end{pucvabstracten}
+\end{pucvresumen}
 
 %%------------------------------------------------------------
 %%  Índices
