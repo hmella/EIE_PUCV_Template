@@ -1,22 +1,13 @@
 %%============================================================
 %% pucvthesis.cls
 %% PUCV EIE Thesis Class
-%% Visual identity derived from the USM / DI thesis template.
-%% That source template used to live in this repository as
-%% template_2/ and was deleted once the design was settled, so the
-%% "USM original" referred to below is history, not a file you can
-%% open. The values it contributed are recorded where they matter.
 %%
-%% Faithfully preserved from that original:
-%%   - Font: Latin Modern (default, matching the original's implicit
-%%     Computer Modern — no explicit font package was loaded)
-%%   - Chapter headings: plain \bfseries, no decoration, no color
-%%     (the original defined NO chapter heading customization).
-%%     Set one size down from book's default -- see section 10.
-%%   - A4, fancyhdr running head carrying \leftmark
-%%     (the original was letterpaper; the USM margin values are
-%%      kept, only the sheet size differs. It was also twoside --
-%%      see section 2 for why this is not)
+%% Visual identity:
+%%   - Font: Latin Modern
+%%   - Chapter headings: plain \bfseries, no decoration, no color,
+%%     one size down from book's default -- see section 10.
+%%   - A4, one-sided, fancyhdr running head carrying \leftmark
+%%     -- see section 2 for why oneside.
 %%   - Title page: fully centered, no colors, no rules
 %%
 %% Compile with pdfLaTeX.
@@ -48,7 +39,7 @@
 \ProcessKeyvalOptions*
 
 %%------------------------------------------------------------
-%% 2. BASE CLASS  (A4 one-sided; the USM original used letterpaper)
+%% 2. BASE CLASS  (A4, one-sided)
 %%
 %% ONESIDE, not twoside. Every page is a recto: the binding margin
 %% stays on the left throughout and there are no verso pages, so
@@ -160,7 +151,7 @@
 %%------------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage{lmodern}   % improved Computer Modern (the USM original used CM implicitly)
+\RequirePackage{lmodern}   % Latin Modern: improved Computer Modern
 \RequirePackage{microtype}
 
 \ifpucv@spanish
@@ -359,13 +350,11 @@
 %%
 %% 155mm x ~250mm text block, the same on every page.
 %%
-%% These values were reconciled from the two original templates
-%% (the withdrawn style V1 and the USM original), taking the smaller of
-%% each pair:
-%%   left   30mm  (V1; USM had 4cm)   -- the binding edge
-%%   right  25mm  (both)
-%%   top/bottom 0.9in ~= 22.9mm  (USM; V1 had 25mm)
-%%   headsep 0.5cm  (V1; USM had 0.2in)
+%% The values:
+%%   left   30mm   -- the binding edge, 5mm wider than the right
+%%   right  25mm
+%%   top/bottom 0.9in ~= 22.9mm
+%%   headsep 0.5cm
 %%
 %% Two traps if you edit this block:
 %%
@@ -402,10 +391,9 @@
 %%------------------------------------------------------------
 %% 10. CHAPTER AND SECTION HEADING STYLES
 %%
-%% The USM original defined NO chapter heading customization — the
-%% original book class default (\huge\bfseries) was used.
-%% We keep the same plain style, one size down; the chapter number
-%% is presented inline via titlesec [hang] shape:
+%% Plain headings, no decoration: book's default chapter style
+%% (\huge\bfseries) one size down, with the chapter number
+%% presented inline via titlesec [hang] shape:
 %%
 %%   N  Chapter Title Here   ← \LARGE\bfseries, no color, no rule
 %%
@@ -426,7 +414,7 @@
 
 \titlespacing*{name=\chapter,numberless}{0pt}{30pt}{16pt}
 
-%% Plain roman serif, no color — matching the original's minimal style.
+%% Plain roman serif, no color — the same minimal style.
 \titleformat{\section}
   {\normalfont\large\bfseries}
   {\thesection}{1em}{}
@@ -454,14 +442,14 @@
 
 %%------------------------------------------------------------
 %% 11. HEADERS AND FOOTERS
-%%     From the USM original, which was twoside and so wrote
-%%       \fancyhead[RO,LE]{\leftmark}
+%%       \fancyhead[R]{\leftmark}
 %%       \fancyfoot[C]{\thepage}
 %%
-%%     RO,LE means "outer edge": right on a recto, left on a verso.
-%%     With oneside there is no verso, so LE never applies and the
-%%     pair is equivalent to R. It is written as [R] because [RO,LE]
-%%     would suggest that the document still alternates.
+%%     A twosided layout would write [RO,LE] -- "outer edge": right
+%%     on a recto, left on a verso. With oneside there is no verso,
+%%     so LE never applies and the pair is equivalent to R. It is
+%%     written as [R] because [RO,LE] would suggest that the
+%%     document still alternates.
 %%------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
@@ -891,16 +879,15 @@
 }
 
 %%------------------------------------------------------------
-%% 15.  \maketitlepage  —  V2 LAYOUT
+%% 15.  \maketitlepage
 %%
-%% Adapted from the USM original's title page: fully centered,
-%% no colors, no decorative rules — matching the original's
-%% plain typographic approach.
+%% Fully centered, no colors, no decorative rules — a plain
+%% typographic approach.
 %%
 %%  [University name, \large, centered]
 %%  [School name, \normalsize, centered]
 %%  [Location, \normalsize, centered]
-%%  [PUCV logo, 0.3\textwidth, centered]
+%%  [PUCV logo, 0.375\textwidth, centered]
 %%  [Thesis title, \Large\bfseries, centered]
 %%  [Author name, \large, centered]
 %%  [Degree statement + advisor + committee, \small, centered]
@@ -930,7 +917,7 @@
     %% ~2.5cm of total give, worth about three committee lines.
     %% Ordinary title pages never use it and look exactly as before.
     \vspace{1cm minus 0.35cm}%
-    \includegraphics[width=0.4\textwidth]{logos_pucv/Escudo_PUCV-2016__Perfil Redes TW_FB}\par%
+    \includegraphics[width=0.375\textwidth]{logos_pucv/Escudo_PUCV-2016__Perfil Redes TW_FB}\par%
     \vspace{1.0cm minus 0.35cm}%
     {\Large\bfseries\pucv@title\par}%
     \vspace{1.5cm minus 0.6cm}%
