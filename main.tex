@@ -75,16 +75,20 @@
 %%    Tesis de doctorado (siempre en inglés):
 %%      \documentclass[degree=phd]{pucvthesis}
 %%
-%%  El ejemplo de abajo es un doctorado, que va siempre en inglés.
-%%  lang=english va escrito aunque sea el valor por defecto de phd,
-%%  para dejar visible de qué idioma es el documento: de él dependen
-%%  los títulos automáticos, la silabación y —esto es lo que más se
-%%  olvida— EL ORDEN de las páginas de resumen.
+%%  El ejemplo de abajo es un magíster en español. lang=spanish va
+%%  escrito aunque sea el valor por defecto de master, para dejar
+%%  visible de qué idioma es el documento: de él dependen los títulos
+%%  automáticos, la silabación y —esto es lo que más se olvida—
+%%  EL ORDEN de las páginas de resumen.
+%%
+%%  El magíster es el único grado donde lang= es una elección real:
+%%  el pregrado va siempre en español y el doctorado siempre en
+%%  inglés, y la clase rechaza la combinación contraria.
 %%
 %%  Si cambias el grado o el idioma, acuérdate de revisar el par de
 %%  resúmenes más abajo y su orden (está indicado dónde).
 %%------------------------------------------------------------
-\documentclass[degree=phd, lang=english]{pucvthesis}
+\documentclass[degree=master, lang=spanish]{pucvthesis}
 
 
 %%============================================================
@@ -133,11 +137,11 @@
 
 %% Título. Usa \\ para forzar un salto de línea si el título es
 %% largo y quieres controlar dónde se corta.
-\title{Model Predictive Control Design for
-       Multilevel Power Converters}
+\title{Dise\~{n}o de Control Predictivo Basado en Modelo
+       para Convertidores de Potencia Multinivel}
 
 %% Tu nombre completo, como aparece en tu certificado.
-\author{Jane Elizabeth Smith}
+\author{Juana Elizabeth Soto Contreras}
 
 %%------------------------------------------------------------
 %%  Profesor a cargo — TRES argumentos
@@ -170,8 +174,8 @@
 %%  En pregrado el argumento 3 se declara igual, aunque no se use:
 %%  la memoria de pregrado no lleva segunda página.
 %%------------------------------------------------------------
-\advisor{Dr.\ Advisor Name, Ph.D.}{PUCV}
-        {School of Electrical Engineering \\
+\advisor{Dr.\ Nombre del Director}{PUCV}
+        {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
          Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %% Año de graduación.
@@ -203,15 +207,15 @@
 %%  En pregrado NO se usa: ahí va \correferente (ver abajo).
 %%  Si lo usas en pregrado, la clase avisa y lo ignora.
 %%------------------------------------------------------------
-\addexaminator{Prof.\ Committee Member One, Ph.D.}{PUCV}
-              {School of Electrical Engineering \\
+\addexaminator{Dr.\ Nombre del Primer Integrante}{PUCV}
+              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
                Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
-\addexaminator{Committee Member Two, Ph.D.}{PUCV}
-              {School of Electrical Engineering \\
+\addexaminator{Dra.\ Nombre de la Segunda Integrante}{PUCV}
+              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
                Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
-\addexaminator{Prof.\ Committee Member Three, Ph.D.}{MIT}
-              {Department of Electrical Engineering and Computer Science \\
-               Massachusetts Institute of Technology}
+\addexaminator{Dr.\ Nombre del Tercer Integrante}{USM}
+              {Departamento de Electr\'{o}nica \\
+               Universidad T\'{e}cnica Federico Santa Mar\'{i}a}
 
 %%------------------------------------------------------------
 %%  Correferente — SÓLO pregrado, y opcional
@@ -271,8 +275,8 @@
 %% Dedicatoria (opcional). Borra el bloque completo si no la
 %% quieres. El \\ corta la línea.
 \makededicationpage{%
-  To my family,\\
-  with gratitude.%
+  A mi familia,\\
+  con gratitud.%
 }
 
 %% Agradecimientos (opcional).
@@ -333,39 +337,39 @@
 %%  después. La clase no ordena nada por ti: imprime los entornos
 %%  en el orden en que los escribas aquí.
 %%
-%%  Este documento está en INGLÉS (lang=english arriba), así que
-%%  usa el par pucvabstract + pucvresumen, en ese orden: Abstract
-%%  primero, Resumen después.
+%%  Este documento está en ESPAÑOL (lang=spanish arriba), así que
+%%  usa el par pucvabstract + pucvabstracten, en ese orden: Resumen
+%%  primero, Abstract después.
 %%
-%%  Si cambias a lang=spanish, reemplaza pucvresumen por
-%%  pucvabstracten e intercambia también los contenidos: allí
-%%  pucvabstract pasa a titularse "Resumen" y sigue yendo primero.
+%%  Si cambias a lang=english, reemplaza pucvabstracten por
+%%  pucvresumen e intercambia también los contenidos: allí
+%%  pucvabstract pasa a titularse "Abstract" y sigue yendo primero.
 %%
 %%  OJO: no uses los tres a la vez, ni el par equivocado. La clase
 %%  no te lo impide, simplemente imprime dos capítulos con el mismo
 %%  título y te enteras al mirar el índice.
 %%------------------------------------------------------------
 
-%% 1º — Resumen en el idioma del documento. Aquí, inglés.
+%% 1º — Resumen en el idioma del documento. Aquí, español.
 \begin{pucvabstract}
-  \lipsum[3]
-
-  \bigskip
-  \noindent\textbf{Keywords:} model predictive control, multilevel power
-  converters, space vector modulation, electrical engineering.
-\end{pucvabstract}
-
-%% 2º — Resumen en español, obligatorio en una tesis escrita en inglés.
-%% Su contenido se compone con silabación española aunque el resto del
-%% documento esté en inglés.
-\begin{pucvresumen}
   \lipsum[2]
 
   \bigskip
   \noindent\textbf{Palabras clave:} control predictivo basado en modelo,
   convertidores de potencia multinivel, modulaci\'{o}n vectorial,
   ingenier\'{i}a el\'{e}ctrica.
-\end{pucvresumen}
+\end{pucvabstract}
+
+%% 2º — Abstract en inglés, obligatorio en una tesis escrita en español.
+%% Su contenido se compone con silabación inglesa aunque el resto del
+%% documento esté en español.
+\begin{pucvabstracten}
+  \lipsum[3]
+
+  \bigskip
+  \noindent\textbf{Keywords:} model predictive control, multilevel power
+  converters, space vector modulation, electrical engineering.
+\end{pucvabstracten}
 
 %%------------------------------------------------------------
 %%  Índices

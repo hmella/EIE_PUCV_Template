@@ -152,6 +152,14 @@ Todo se decide en una línea de `main.tex`:
 \documentclass[degree=master, lang=spanish]{pucvthesis}
 ```
 
+Ésa es exactamente la línea que trae la plantilla: el ejemplo que se entrega es
+una **tesis de magíster en español**, y por eso los capítulos y apéndices de
+muestra están en español. Si cambias `lang=`, cambian con él los títulos
+automáticos ("Figura" / "Figure", "Índice" / "Contents"), la silabación y el
+orden de los dos resúmenes — pero **no** el texto que escribas tú. Cambiar el
+idioma y dejar la prosa como está produce un documento que dice "La Figura 2.1"
+encima de un rótulo que dice "Figure 2.1".
+
 ### `degree` — qué estás escribiendo
 
 | Valor | Documento | Aparece en la portada |
