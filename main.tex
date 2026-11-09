@@ -75,20 +75,18 @@
 %%    Tesis de doctorado (siempre en inglés):
 %%      \documentclass[degree=phd]{pucvthesis}
 %%
-%%  El ejemplo de abajo es un magíster en español. lang=spanish va
-%%  escrito aunque sea el valor por defecto de master, para dejar
-%%  visible de qué idioma es el documento: de él dependen los títulos
-%%  automáticos, la silabación y —esto es lo que más se olvida—
-%%  EL ORDEN de las páginas de resumen.
+%%  El ejemplo de abajo es una memoria de pregrado en Ingeniería
+%%  Civil Eléctrica. Para los otros grados:
 %%
-%%  El magíster es el único grado donde lang= es una elección real:
-%%  el pregrado va siempre en español y el doctorado siempre en
-%%  inglés, y la clase rechaza la combinación contraria.
+%%    Tesis de magíster en español:
+%%      \documentclass[degree=master]{pucvthesis}
+%%    Tesis de doctorado (siempre en inglés):
+%%      \documentclass[degree=phd]{pucvthesis}
 %%
 %%  Si cambias el grado o el idioma, acuérdate de revisar el par de
 %%  resúmenes más abajo y su orden (está indicado dónde).
 %%------------------------------------------------------------
-\documentclass[degree=master, lang=spanish]{pucvthesis}
+\documentclass[degree=bachelor, career=civil-electrica]{pucvthesis}
 
 
 %%============================================================
@@ -137,11 +135,19 @@
 
 %% Título. Usa \\ para forzar un salto de línea si el título es
 %% largo y quieres controlar dónde se corta.
-\title{Dise\~{n}o de Control Predictivo Basado en Modelo
-       para Convertidores de Potencia Multinivel}
+\title{[T\'{i}tulo de la Tesis]}
 
 %% Tu nombre completo, como aparece en tu certificado.
-\author{Juana Elizabeth Soto Contreras}
+\author{[Nombre del Autor]}
+
+%%------------------------------------------------------------
+%%  Segundo autor — SÓLO pregrado, y opcional (máximo dos autores)
+%%
+%%  Si la memoria tiene dos autores, descomenta \secondauthor y
+%%  escribe el nombre del segundo. Ambos aparecerán en la portada.
+%%  En magíster y doctorado este comando se ignora.
+%%------------------------------------------------------------
+% \secondauthor{[Nombre del Segundo Autor]}
 
 %%------------------------------------------------------------
 %%  Profesor a cargo — TRES argumentos
@@ -174,20 +180,35 @@
 %%  En pregrado el argumento 3 se declara igual, aunque no se use:
 %%  la memoria de pregrado no lleva segunda página.
 %%------------------------------------------------------------
-\advisor{Dr.\ Nombre del Director}{PUCV}
+\advisor{[Nombre del Profesor Gu\'{i}a o Director]}{PUCV}
         {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
          Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %% Año de graduación.
-\degreeyear{2024}
+\degreeyear{2026}
 
 %% Mes (OPCIONAL). Si lo omites, la fecha queda sólo con el año.
-%%   \degreemonth{3}      -> "Marzo de 2024" / "March 2024"
+%%   \degreemonth{3}      -> "Marzo de 2026" / "March 2026"
 %%   \degreemonth{03}     -> lo mismo
 %%   \degreemonth{Marzo}  -> texto libre, tal cual lo escribes
 %% Usar el número es más seguro: se traduce solo al idioma del
 %% documento, así que sirve igual si después cambias lang=.
 \degreemonth{3}
+
+%%------------------------------------------------------------
+%%  Co-director de tesis — SÓLO magíster y doctorado, y opcional
+%%
+%%  Si tu tesis tiene co-director, descomenta y repite \addcodirector
+%%  una vez por persona. Mismos tres argumentos que \advisor.
+%%  Aparece en la portada (entre el director y la comisión) y en la
+%%  segunda página con su rótulo de rol.
+%%
+%%  En pregrado NO se usa: ahí va \correferente (ver más abajo).
+%%  Si lo usas en pregrado, la clase avisa y lo ignora.
+%%------------------------------------------------------------
+% \addcodirector{[Nombre del Co-director]}{PUCV}
+%               {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+%                Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %%------------------------------------------------------------
 %%  Comisión evaluadora — SÓLO magíster y doctorado
@@ -207,30 +228,33 @@
 %%  En pregrado NO se usa: ahí va \correferente (ver abajo).
 %%  Si lo usas en pregrado, la clase avisa y lo ignora.
 %%------------------------------------------------------------
-\addexaminator{Dr.\ Nombre del Primer Integrante}{PUCV}
-              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
-               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
-\addexaminator{Dra.\ Nombre de la Segunda Integrante}{PUCV}
-              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
-               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
-\addexaminator{Dr.\ Nombre del Tercer Integrante}{USM}
-              {Departamento de Electr\'{o}nica \\
-               Universidad T\'{e}cnica Federico Santa Mar\'{i}a}
+% \addexaminator{[Nombre del Primer Integrante]}{PUCV}
+%               {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+%                Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+% \addexaminator{[Nombre del Segundo Integrante]}{PUCV}
+%               {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+%                Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+% \addexaminator{[Nombre del Tercer Integrante]}{USM}
+%               {Departamento de Electr\'{o}nica \\
+%                Universidad T\'{e}cnica Federico Santa Mar\'{i}a}
 
 %%------------------------------------------------------------
-%%  Correferente — SÓLO pregrado, y opcional
+%%  Correferente — SÓLO pregrado, y opcional; REPETIBLE
 %%
-%%  Mismos tres argumentos que \advisor. Descomenta las líneas
-%%  siguientes si tu memoria tiene correferente; si las dejas
-%%  comentadas, esa línea simplemente no aparece en la portada.
+%%  Mismos tres argumentos que \advisor. Descomenta una línea por
+%%  correferente; si no hay ninguno, simplemente no aparece nada en
+%%  la portada.
 %%
 %%  El tercer argumento no se imprime en pregrado (no hay segunda
-%%  página), pero se escribe igual para que el comando sea el mismo
-%%  en los tres grados.
+%%  página), pero se escribe igual para mantener la consistencia del
+%%  comando en los tres grados.
+%%
+%%  En magíster/doctorado NO se usa: ahí va \addcodirector (ver arriba).
+%%  Si lo usas en postgrado, la clase avisa y lo ignora.
 %%------------------------------------------------------------
-% \correferente{Dra.\ Ana Mar\'{i}a Torres, Ph.D.}{PUCV}
-%              {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
-%               Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
+\correferente{[Nombre del Correferente]}{PUCV}
+             {Escuela de Ingenier\'{i}a El\'{e}ctrica \\
+              Pontificia Universidad Cat\'{o}lica de Valpara\'{i}so}
 
 %%------------------------------------------------------------
 %%  Estilo bibliográfico
@@ -264,19 +288,20 @@
 %% clase la omite sola y te avisa, así que puedes dejarla escrita
 %% aunque estés haciendo una memoria.
 %%
-%% Lista al director de tesis y a cada integrante de la comisión
-%% evaluadora, con su afiliación completa (el tercer argumento de
-%% \advisor y \addexaminator).
+%% Lista al director, a los co-directores (si los hay) y a cada
+%% integrante de la comisión evaluadora, con su afiliación completa
+%% (el tercer argumento de \advisor, \addcodirector y \addexaminator).
 %%
 %% NO lleva líneas para firmar: las firmas van en el formulario
 %% institucional aparte, no en esta hoja.
 \makesignaturepage
 
 %% Dedicatoria (opcional). Borra el bloque completo si no la
-%% quieres. El \\ corta la línea.
+%% quieres. El \\ corta la línea; si la línea siguiente empieza con un
+%% corchete, enciérrala en llaves ({[...]}) o LaTeX lo lee como el
+%% argumento opcional de \\ y falla con "Missing number".
 \makededicationpage{%
-  A mi familia,\\
-  con gratitud.%
+  [Dedicatoria, una o dos l\'{i}neas]%
 }
 
 %% Agradecimientos (opcional).
@@ -355,9 +380,7 @@
   \lipsum[2]
 
   \bigskip
-  \noindent\textbf{Palabras clave:} control predictivo basado en modelo,
-  convertidores de potencia multinivel, modulaci\'{o}n vectorial,
-  ingenier\'{i}a el\'{e}ctrica.
+  \noindent\textbf{Palabras clave:} [palabra 1], [palabra 2], [palabra 3].
 \end{pucvabstract}
 
 %% 2º — Abstract en inglés, obligatorio en una tesis escrita en español.
@@ -367,8 +390,7 @@
   \lipsum[3]
 
   \bigskip
-  \noindent\textbf{Keywords:} model predictive control, multilevel power
-  converters, space vector modulation, electrical engineering.
+  \noindent\textbf{Keywords:} [keyword 1], [keyword 2], [keyword 3].
 \end{pucvabstracten}
 
 %%------------------------------------------------------------

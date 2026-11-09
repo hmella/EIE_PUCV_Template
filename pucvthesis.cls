@@ -262,6 +262,7 @@
     \newcommand{\pucv@str@advisor}{Director de Tesis}
   \fi
   \newcommand{\pucv@str@correferente}{Correferente}
+  \newcommand{\pucv@str@codirector}{Co-director de Tesis}
   \newcommand{\pucv@str@committee}{Comisi\'{o}n Evaluadora}
   %% Heads the whole approving group on the approval page -- director AND
   %% comision, not the comision alone: the director approves too, which is
@@ -299,6 +300,7 @@
   %% Unreachable (pregrado is Spanish-only) but kept defined so the
   %% title page never expands an undefined macro.
   \newcommand{\pucv@str@correferente}{Co-referee}
+  \newcommand{\pucv@str@codirector}{Thesis Co-advisor}
   \newcommand{\pucv@str@committee}{Examining Committee}
   \newcommand{\pucv@str@approvedby}{Approved by}
   \newcommand{\pucv@str@acknowledgements}{Acknowledgements}
@@ -508,6 +510,18 @@
 %%------------------------------------------------------------
 \renewcommand{\title}[1]{\gdef\pucv@title{#1}\gdef\@title{#1}}
 \renewcommand{\author}[1]{\gdef\pucv@author{#1}\gdef\@author{#1}}
+%% Optional second author -- pregrado only; at most two authors per thesis.
+%% Warns and ignores if used for master/phd.
+\newcommand{\secondauthor}[1]{%
+  \ifpucv@bachelor
+    \gdef\pucv@secondauthor{#1}%
+  \else
+    \ClassWarning{pucvthesis}{%
+      \string\secondauthor\space is ignored for degree=master/phd;
+      only bachelor theses may have two authors}%
+  \fi
+}
+\gdef\pucv@secondauthor{}
 
 %%---- Supervision: name, short affiliation, full affiliation ----
 %%
@@ -537,20 +551,37 @@
   \gdef\pucv@advisorshort{#2}%
   \gdef\pucv@advisorfull{#3}%
 }
-%% Pregrado only; ignored for master/phd, which list a
-%% comision evaluadora via \addexaminator instead.
+%% Pregrado only; REPEATABLE -- multiple calls add one correferente each.
+%% Warns and ignores the call if used for master/phd
+%% (use \addcodirector for a co-director of a postgrad thesis).
+\newcounter{pucv@corecount}
+\setcounter{pucv@corecount}{0}
+
 \newcommand{\correferente}[3]{%
-  \gdef\pucv@correferente{#1}%
-  \gdef\pucv@correferenteshort{#2}%
-  \gdef\pucv@correferentefull{#3}%
+  \ifpucv@bachelor
+    \stepcounter{pucv@corecount}%
+    \expandafter\gdef\csname pucv@core@\thepucv@corecount @name\endcsname{#1}%
+    \expandafter\gdef\csname pucv@core@\thepucv@corecount @short\endcsname{#2}%
+    \expandafter\gdef\csname pucv@core@\thepucv@corecount @full\endcsname{#3}%
+  \else
+    \ClassWarning{pucvthesis}{%
+      \string\correferente\space is ignored for degree=master/phd;
+      use \string\addcodirector\space instead}%
+  \fi
 }
+\newcommand{\pucv@foreachcore}[2]{%
+  \ifnum#1>\value{pucv@corecount}\else
+    #2{#1}%
+    \expandafter\pucv@foreachcore
+      \expandafter{\the\numexpr#1+1\relax}{#2}%
+  \fi
+}
+\newcommand{\pucv@corename}[1]{\csname pucv@core@#1@name\endcsname}
+
 \newcommand{\degreeyear}[1]{\gdef\pucv@year{#1}}
 
 \gdef\pucv@title{[T\'{i}tulo de la Tesis]}
 \gdef\pucv@author{[Nombre del Autor]}
-\gdef\pucv@correferente{}   % empty = line omitted from title page
-\gdef\pucv@correferenteshort{}
-\gdef\pucv@correferentefull{}
 \ifpucv@bachelor
   \gdef\pucv@advisor{[Profesor Gu\'{i}a]}
 \else
@@ -625,7 +656,7 @@
 }
 
 %%------------------------------------------------------------
-%% 14. EXAMINER LIST MANAGEMENT
+%% 14. EXAMINER AND CO-DIRECTOR LIST MANAGEMENT
 %%------------------------------------------------------------
 \newcounter{pucv@examcount}
 \setcounter{pucv@examcount}{0}
@@ -665,6 +696,35 @@
 %% string instead. An accessor returning the text would only be usable
 %% by code that skips the test -- removed rather than left as a second,
 %% wrong way to reach the same field.
+
+%% Co-directors of postgrad theses (master/phd only; repeatable).
+%% Same three-field convention as \advisor and \addexaminator.
+%% On the approval page each co-director carries a role label
+%% (\pucv@str@codirector), full-width, like the advisor.
+%% On the title page they appear between the advisor and the committee.
+\newcounter{pucv@codircount}
+\setcounter{pucv@codircount}{0}
+
+\newcommand{\addcodirector}[3]{%
+  \ifpucv@bachelor
+    \ClassWarning{pucvthesis}{%
+      \string\addcodirector\space is ignored for degree=bachelor;
+      use \string\correferente\space instead}%
+  \else
+    \stepcounter{pucv@codircount}%
+    \expandafter\gdef\csname pucv@codir@\thepucv@codircount @name\endcsname{#1}%
+    \expandafter\gdef\csname pucv@codir@\thepucv@codircount @short\endcsname{#2}%
+    \expandafter\gdef\csname pucv@codir@\thepucv@codircount @full\endcsname{#3}%
+  \fi
+}
+\newcommand{\pucv@foreachcodir}[2]{%
+  \ifnum#1>\value{pucv@codircount}\else
+    #2{#1}%
+    \expandafter\pucv@foreachcodir
+      \expandafter{\the\numexpr#1+1\relax}{#2}%
+  \fi
+}
+\newcommand{\pucv@codirname}[1]{\csname pucv@codir@#1@name\endcsname}
 
 %%------------------------------------------------------------
 %% 14b. TWO-COLUMN COMMITTEE LAYOUT  (approval page only)
@@ -789,6 +849,14 @@
 \newcommand{\pucv@titleexam}[1]{%
   \pucv@nameshort{\pucv@examname{#1}}{pucv@exam@#1@short}\\[2pt]%
 }
+%% Same renderer for correferentes (pregrado) and co-directors (postgrado)
+%% on the title page.
+\newcommand{\pucv@titlecore}[1]{%
+  \pucv@nameshort{\pucv@corename{#1}}{pucv@core@#1@short}\\[2pt]%
+}
+\newcommand{\pucv@titlecodir}[1]{%
+  \pucv@nameshort{\pucv@codirname{#1}}{pucv@codir@#1@short}\\[2pt]%
+}
 
 %% Separation BETWEEN member blocks on the approval page. Deliberately
 %% GLUE, not a rigid length:
@@ -869,6 +937,10 @@
 \newcommand{\pucv@sigexam}[1]{%
   \pucv@sigslot{\pucv@examname{#1}}{pucv@exam@#1@full}{}%
 }
+%% Co-director block: carries a role label like the advisor, full-width.
+\newcommand{\pucv@sigcodir}[1]{%
+  \pucv@sigslot{\pucv@codirname{#1}}{pucv@codir@#1@full}{\pucv@str@codirector}%
+}
 
 %% Two blocks side by side.
 \newcommand{\pucv@sigrow}[4]{%
@@ -922,6 +994,9 @@
     {\Large\bfseries\pucv@title\par}%
     \vspace{1.5cm minus 0.6cm}%
     {\large\pucv@author\par}%
+    \ifx\pucv@secondauthor\@empty\else
+      {\large\pucv@secondauthor\par}%
+    \fi%
     \vspace{1.5cm minus 0.6cm}%
     {\small%
       \pucv@str@degreepreamble\\%
@@ -942,13 +1017,21 @@
       \textbf{\pucv@str@advisor:}\enspace
         \pucv@nameshort{\pucv@advisor}{pucv@advisorshort}\par%
       \ifpucv@bachelor
-        %% Pregrado: profesor guia + correferente, no committee.
-        \ifdefempty{\pucv@correferente}{}{%
+        %% Pregrado: profesor guia + correferentes (optional, repeatable).
+        \ifnum\value{pucv@corecount}>0\relax
           \vspace{8pt}%
-          \textbf{\pucv@str@correferente:}\enspace
-            \pucv@nameshort{\pucv@correferente}{pucv@correferenteshort}\par%
-        }%
+          \textbf{\pucv@str@correferente:}\par%
+          \vspace{4pt}%
+          \pucv@foreachcore{1}{\pucv@titlecore}%
+        \fi%
       \else
+        %% Postgrado: co-directors (optional) then committee (optional).
+        \ifnum\value{pucv@codircount}>0\relax
+          \vspace{8pt}%
+          \textbf{\pucv@str@codirector:}\par%
+          \vspace{4pt}%
+          \pucv@foreachcodir{1}{\pucv@titlecodir}%
+        \fi%
         \ifnum\value{pucv@examcount}>0\relax
           \vspace{8pt}%
           \textbf{\pucv@str@committee:}\par%
@@ -1054,11 +1137,15 @@
       %% mode: pairing the supervisor next to an examiner would flatten
       %% a distinction the title page makes.
       %%
-      %% The advisor is the ONLY block with a role line -- it closes
-      %% with "Director de Tesis" / "Thesis Advisor", matching the
-      %% label the title page gives the same person. Committee members
-      %% close with their affiliation and nothing else.
+      %% The advisor AND each co-director carry a role label (the advisor
+      %% gets \pucv@str@advisor; each co-director gets \pucv@str@codirector).
+      %% Both appear full-width, before the committee. Committee members
+      %% close with their affiliation only.
       \pucv@sigslot{\pucv@advisor}{pucv@advisorfull}{\pucv@str@advisor}%
+      %% Co-directors (if any) each carry their role label, full-width.
+      \ifnum\value{pucv@codircount}>0\relax
+        \pucv@foreachcodir{1}{\pucv@sigcodir}%
+      \fi%
       \ifnum\value{pucv@examcount}>0\relax
         \pucv@setcolmode
         \ifpucv@twocol
@@ -1186,7 +1273,10 @@
 \AtBeginDocument{%
   \hypersetup{%
     pdftitle    = {\pucv@title},%
-    pdfauthor   = {\pucv@author},%
+    pdfauthor   = {\pucv@author
+                   \ifx\pucv@secondauthor\@empty\else
+                     , \pucv@secondauthor
+                   \fi},%
     pdfsubject  = {PUCV -- Escuela de Ingenier\'{i}a El\'{e}ctrica},%
     pdfproducer = {pdfLaTeX + pucvthesis.cls},%
   }%

@@ -28,8 +28,8 @@ aviso: la línea de la fecha pasa a una página nueva y el log no registra ning�
 `Overfull \vbox`. Hay que comprobarlo a mano:
 
 ```bash
-pdftotext -f 1 -l 1 main.pdf - | grep -c "Marzo de 2024"   # portada:    1 = cabe
-pdftotext -f 2 -l 2 main.pdf - | grep -c "Marzo de 2024"   # aprobación: 1 = cabe
+pdftotext -f 1 -l 1 main.pdf - | grep -c "Marzo de 2026"   # portada:    1 = cabe
+pdftotext -f 2 -l 2 main.pdf - | grep -c "Marzo de 2026"   # aprobación: 1 = cabe
 ```
 
 Al cambiar algo de esas dos páginas conviene probar con distinto número de

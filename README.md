@@ -29,7 +29,12 @@ Overleaf completa y funciona sin depender de nada externo.
 
 1. Copia esta carpeta completa y renómbrala con el nombre de tu tesis.
 2. Abre `main.tex`.
-3. En la primera línea de código, ajusta tu grado y carrera:
+3. En la primera línea de código está el tipo de tesis. La plantilla se entrega
+   configurada como **tesis de magíster en español**:
+   ```latex
+   \documentclass[degree=master, lang=spanish]{pucvthesis}
+   ```
+   Si tu caso es otro, cámbiala. Por ejemplo, una memoria de pregrado:
    ```latex
    \documentclass[degree=bachelor, career=civil-electrica]{pucvthesis}
    ```
@@ -40,8 +45,22 @@ Overleaf completa y funciona sin depender de nada externo.
 5. Compila con `latexmk -pdf main` y revisa que la portada salga correcta.
 6. Empieza a escribir en `chapters/01_introduction.tex`.
 
-Borra el texto de relleno a medida que avances. Viene de `\lipsum[...]`;
-cuando ya no quede ninguno, puedes sacar `\usepackage{lipsum}` de `main.tex`.
+### Los corchetes son marcadores
+
+Todo lo que tienes que reemplazar viene escrito entre corchetes:
+
+```latex
+\title{[Título de la Tesis]}
+\author{[Nombre del Autor]}
+```
+
+La regla práctica: **si al compilar ves un corchete en la portada, es un dato
+que te falta reemplazar.** Los corchetes son texto común para LaTeX, así que nadie te va a
+avisar; la revisión es visual.
+
+El texto de los capítulos es relleno y sale de `\lipsum[...]`. Bórralo a medida
+que avances; cuando ya no quede ninguno, puedes sacar `\usepackage{lipsum}` de
+`main.tex`.
 
 **¿Quieres una guía más larga y con ejemplos?** Está en
 [`docs/tutorial.pdf`](docs/tutorial.pdf), ya compilada. Si prefieres generarla
@@ -69,10 +88,8 @@ está la explicación.
 | `pucvthesis.cls` | La clase: portada, márgenes, encabezados, idioma. | **No** |
 | `logos_pucv/` | Escudos institucionales. | No |
 | `docs/` | La guía extendida (`tutorial.tex` y su PDF). Se compila aparte. | No |
-| `docx/` | Plantillas de Word, si escribes en Word en vez de LaTeX. | No |
-| `tools/` | El generador de los `.docx` y su especificación. No hace falta para compilar la tesis. | No |
 | `CONTRIBUTING.md` | Sólo para quien mantiene la plantilla. | No |
-| `LICENSE` | MIT para el código. Quedan fuera los escudos (marca de la PUCV) y las fuentes de `docx/fonts/` (GUST Font License). | No |
+| `LICENSE` | MIT para el código. Quedan fuera los escudos (marca de la PUCV). | No |
 | `.gitignore` | Deja fuera los auxiliares de LaTeX si versionas con git. | No |
 
 **Hay un solo archivo principal para los tres grados.** No busques una versión
@@ -87,7 +104,8 @@ están marcadas con comentarios donde corresponde:
 |---|---|---|---|
 | Opciones | `degree=bachelor` + `career=` | `degree=master` | `degree=phd` |
 | Idioma | español (obligatorio) | español o inglés | inglés (obligatorio) |
-| Supervisión | `\correferente` | `\addexaminator` | `\addexaminator` |
+| Autores | 1 ó 2 (`\secondauthor`, opcional) | 1 | 1 |
+| Supervisión | `\correferente` (opcional, repetible) | `\addcodirector` + `\addexaminator` | `\addcodirector` + `\addexaminator` |
 | Página de aprobación | no lleva | sí | sí |
 | Resúmenes | `pucvabstract` + `pucvabstracten` | `pucvabstract` + `pucvabstracten` | `pucvabstract` + **`pucvresumen`** |
 | Orden de los resúmenes | Resumen, luego Abstract | Resumen, luego Abstract (o al revés si `lang=english`) | **Abstract, luego Resumen** |
@@ -220,14 +238,31 @@ te enteres hasta la impresión.
 Van en el preámbulo de `main.tex`, **antes** de `\begin{document}`.
 
 ```latex
-\title{Título completo de la tesis}
-\author{Tu Nombre Completo}
-\advisor{Dr. Nombre del Profesor}{PUCV}
+\title{[Título de la Tesis]}
+\author{[Nombre del Autor]}
+\advisor{[Nombre del Profesor Guía o Director]}{PUCV}
         {Escuela de Ingeniería Eléctrica \\
          Pontificia Universidad Católica de Valparaíso}
 \degreeyear{2026}
 \degreemonth{3}                    % opcional
 ```
+
+El título y el nombre son marcadores; las afiliaciones vienen escritas de
+verdad, porque para casi todos son las que corresponden. Cámbialas sólo si tu
+caso es otro.
+
+### Segundo autor — sólo pregrado, opcional
+
+Si la memoria tiene dos autores, agrega `\secondauthor` debajo de `\author`:
+
+```latex
+\author{[Nombre del Primer Autor]}
+\secondauthor{[Nombre del Segundo Autor]}
+```
+
+Ambos nombres aparecen en la portada en líneas consecutivas. No hay límite de
+dos en la clase, pero la convención de la escuela es un máximo de dos autores.
+En magíster y doctorado este comando se ignora con una advertencia.
 
 ### Los tres argumentos de `\advisor`
 
@@ -260,23 +295,37 @@ argumentos**.
 
 Tú siempre escribes `\advisor`; la clase pone la etiqueta correcta:
 
-| Grado | Rótulo | Segundo rol |
+| Grado | Rótulo | Roles adicionales |
 |---|---|---|
-| Pregrado | **Profesor Guía** | **Correferente**, con `\correferente{...}{...}{...}` (opcional) |
-| Magíster / Doctorado | **Director de Tesis** | **Comisión Evaluadora**, con `\addexaminator{...}{...}{...}` |
+| Pregrado | **Profesor Guía** | **Correferente(s)**, con `\correferente{...}{...}{...}` (opcional, repetible) |
+| Magíster / Doctorado | **Director de Tesis** | **Co-director(es)**, con `\addcodirector{...}{...}{...}` (opcional, repetible) · **Comisión Evaluadora**, con `\addexaminator{...}{...}{...}` |
 
 ### `\degreemonth` es opcional
 
 Sin él, la fecha queda sólo con el año.
 
 ```latex
-\degreemonth{3}        % "Marzo de 2024" en español, "March 2024" en inglés
+\degreemonth{3}        % "Marzo de 2026" en español, "March 2026" en inglés
 \degreemonth{03}       % igual
 \degreemonth{Marzo}    % texto libre, tal cual lo escribas
 ```
 
 Usar el **número** es más seguro: se traduce solo al idioma del documento, así
 que sigue correcto si más adelante cambias `lang=`.
+
+### Co-director de tesis — magíster y doctorado, opcional, repetible
+
+Si tu tesis tiene co-director, agrega un `\addcodirector` por persona, con los
+mismos tres argumentos que `\advisor`. Aparece en la portada (entre el director
+y la comisión) y en la página de aprobación con su rótulo de rol:
+
+```latex
+\addcodirector{[Nombre del Co-director]}{PUCV}
+              {Escuela de Ingeniería Eléctrica \\
+               Pontificia Universidad Católica de Valparaíso}
+```
+
+Si no lo defines, no aparece nada. En `main.tex` viene comentado.
 
 ### Comisión evaluadora — magíster y doctorado
 
@@ -285,26 +334,28 @@ Un `\addexaminator` por integrante, con los mismos tres argumentos que
 que las escribas:
 
 ```latex
-\addexaminator{Prof. Nombre Uno, Ph.D.}{PUCV}
+\addexaminator{[Nombre del Primer Integrante]}{PUCV}
               {Escuela de Ingeniería Eléctrica \\
                Pontificia Universidad Católica de Valparaíso}
-\addexaminator{Prof. Nombre Dos, Ph.D.}{USM}
+\addexaminator{[Nombre del Segundo Integrante]}{USM}
               {Departamento de Electrónica \\
                Universidad Técnica Federico Santa María}
 ```
 
 **No se declara si el integrante es interno o externo.** Esa distinción no va en
-la portada: la institución de cada uno ya lo dice.
+la portada: la institución de cada uno ya lo dice — por eso el segundo del
+ejemplo es de otra universidad.
 
-### Correferente — sólo pregrado, opcional
+### Correferente — sólo pregrado, opcional, repetible
 
 ```latex
-\correferente{Dra. Ana María Torres, Ph.D.}{PUCV}
+\correferente{[Nombre del Correferente]}{PUCV}
              {Escuela de Ingeniería Eléctrica \\
               Pontificia Universidad Católica de Valparaíso}
 ```
 
-Si no lo defines, esa línea simplemente no aparece.
+Llama a `\correferente` una vez por persona si hay más de uno. Si no lo defines,
+no aparece nada. En `main.tex` viene comentado.
 
 ### Cuántos integrantes caben
 
@@ -316,10 +367,9 @@ Si no lo defines, esa línea simplemente no aparece.
 Hasta 5 integrantes la página de aprobación va en una columna; sobre eso pasa
 sola a dos, y el profesor guía o director conserva su bloque completo arriba. En
 dos columnas la afiliación completa puede partirse en dos líneas: es el precio
-de que quepan más. Si te pasas del límite de la portada,
-el aviso es visual: la fecha del pie se va sola a una página aparte. **LaTeX no
-emite advertencia por esto**, así que revisa la portada con el ojo antes de
-entregar.
+de que quepan más. Si te pasas del límite de la portada, el aviso es visual: la
+fecha del pie se va sola a una página aparte. **LaTeX no emite advertencia por
+esto**, así que revisa la portada con el ojo antes de entregar.
 
 ---
 
@@ -332,7 +382,7 @@ Van entre `\frontmatter` y `\mainmatter`, en este orden:
 
 \maketitlepage                        % portada — obligatoria
 \makesignaturepage                    % aprobación — magíster y doctorado
-\makededicationpage{A mi familia.}    % opcional
+\makededicationpage{[Dedicatoria]}    % opcional
 
 \begin{pucvacknowledgements}
   ...
@@ -342,8 +392,8 @@ Van entre `\frontmatter` y `\mainmatter`, en este orden:
   \abbrev{MPC}{Model Predictive Control}
 \end{pucvabbreviations}
 
-\begin{pucvabstract} ... \end{pucvabstract}   % 1º: idioma del documento
-\begin{pucvresumen}  ... \end{pucvresumen}    % 2º: la traducción
+\begin{pucvabstract}   ... \end{pucvabstract}     % 1º: idioma del documento
+\begin{pucvabstracten} ... \end{pucvabstracten}   % 2º: la traducción
 
 \tableofcontents
 \listoffigures
@@ -359,12 +409,12 @@ Sólo existe en magíster y doctorado. En pregrado la clase la omite sola y te
 avisa, así que puedes dejar la línea escrita sin romper nada.
 
 Repite la composición de la portada sin el escudo y nombra a quienes aprueban la
-tesis: el profesor guía / director **y** cada integrante de la comisión. Cada
-persona ocupa un bloque centrado —nombre, afiliación completa y, sólo en el caso
-del director, el rótulo de su rol:
+tesis: el director, los co-directores (si los hay) **y** cada integrante de la
+comisión. Cada persona ocupa un bloque centrado —nombre, afiliación completa y,
+en el caso del director y cada co-director, el rótulo de su rol:
 
 ```
-        Dr. Nombre del Profesor
+   [Nombre del Profesor Guía o Director]
     Escuela de Ingeniería Eléctrica
 Pontificia Universidad Católica de Valparaíso
            Director de Tesis
@@ -400,8 +450,9 @@ sola si lo escribes primero y la traducción después. **La clase no ordena nada
 por ti:** imprime los entornos en el orden en que aparezcan en `main.tex`, así
 que el orden lo decides tú al escribirlos.
 
-Ambas traducciones se componen con la silabación de su propio idioma, aunque el
-resto del documento esté en el otro.
+Cada resumen se compone con la silabación de su propio idioma, aunque el resto
+del documento esté en el otro. Cierra cada uno con sus palabras clave —
+`\textbf{Palabras clave:}` o `\textbf{Keywords:}`, como vienen en `main.tex`.
 
 > No uses los tres a la vez: te quedarían dos capítulos con el mismo título. La
 > clase no te lo impide, simplemente los imprime.
@@ -489,6 +540,9 @@ No escribas la carpeta ni la extensión: `\graphicspath` ya las resuelve. Usa
 `width=` relativo a `\textwidth` para que la figura escale con los márgenes.
 
 `\label` va **después** de `\caption`, o el número no coincidirá.
+
+No uses rutas que salgan de esta carpeta (`../`): la plantilla está pensada para
+comprimirse y entregarse completa, y una ruta hacia afuera rompe eso.
 
 ### Tablas
 
@@ -583,12 +637,17 @@ Si tu tesis no lleva anexos, borra el bloque completo, **incluida** la línea
 | Aparece `??` en vez de un número | Falta una pasada | Compila de nuevo, o usa `latexmk` |
 | Una cita sale como `[?]` | No corriste BibTeX | `bibtex main` y dos `pdflatex` más |
 | El índice está vacío o desactualizado | Ídem | Compila de nuevo |
+| Salió un corchete impreso en la portada | Quedó un marcador sin reemplazar | Busca `[` en el preámbulo de `main.tex` |
+| `! Missing number, treated as zero` | Una línea que empieza con `[` justo después de un `\\`: LaTeX la lee como el argumento opcional del salto | Encierra esa línea en llaves: `{[...]}` |
 | `Unknown option degree=...` | Escribiste mal una opción | Revisa la tabla de `degree` |
 | `lang=english is not available for degree=bachelor` | Pregrado es sólo español | Quita `lang=english` |
 | `lang=spanish is not available for degree=phd` | Doctorado es sólo inglés | Quita `lang=spanish` |
 | `File 'xxx' not found` en una figura | La imagen no está en `figures/` o el nombre no coincide | Revisa nombre y extensión; distingue mayúsculas |
 | `\makesignaturepage is not applicable...` | Es un aviso, no un error | Normal en pregrado; se ignora sola |
 | `\addexaminator is ignored for degree=bachelor` | Ídem | En pregrado usa `\correferente` |
+| `\addcodirector is ignored for degree=bachelor` | Ídem | En pregrado usa `\correferente` |
+| `\correferente is ignored for degree=master/phd` | Ídem | En postgrado usa `\addcodirector` |
+| `\secondauthor is ignored for degree=master/phd` | Ídem | Sólo pregrado puede tener dos autores |
 | La fecha de la portada se fue a otra página | Demasiados examinadores | Ver [Cuántos integrantes caben](#cuántos-integrantes-caben) |
 | Cambié algo y ahora falla raro | Auxiliares corruptos | `latexmk -C` y compila desde cero |
 
@@ -619,10 +678,12 @@ mitad de lo que agregaste y vuelve a compilar para acotar dónde está.
 |---|---|---|
 | `\title{...}` | sí | |
 | `\author{...}` | sí | |
+| `\secondauthor{nombre}` | no | Sólo pregrado; segundo autor opcional |
 | `\advisor{nombre}{abrev}{afiliación}` | sí | El rótulo cambia según el grado |
 | `\degreeyear{...}` | sí | |
 | `\degreemonth{...}` | no | Número 1–12 o texto libre |
-| `\correferente{nombre}{abrev}{afiliación}` | no | Sólo pregrado |
+| `\correferente{nombre}{abrev}{afiliación}` | no | Sólo pregrado; repetible |
+| `\addcodirector{nombre}{abrev}{afiliación}` | no | Sólo magíster/doctorado; repetible |
 | `\addexaminator{nombre}{abrev}{afiliación}` | no | Sólo magíster/doctorado; repetible |
 
 ### Páginas y entornos (dentro del documento)
@@ -649,3 +710,4 @@ mitad de lo que agregaste y vuelve a compilar para acotar dónde está.
 `PUCVBlue`, `PUCVGold` y `PUCVWine` están definidos y disponibles para tus
 figuras y tablas. La plantilla **no** usa color en títulos ni en el texto, y
 conviene mantenerlo así.
+
